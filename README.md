@@ -40,6 +40,8 @@ The supplied application processes selected files locally in the browser; it doe
 - `docs/.nojekyll`: serves the static site without Jekyll processing.
 - `CHANGELOG.md`: repository packaging history.
 
-## Licensing
+## License
 
-No license was supplied with the original application. The owner should select a license before inviting reuse or redistribution. Third-party libraries retain their respective licenses.
+Image Studio is released under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Chris Hanscom (Veign).
