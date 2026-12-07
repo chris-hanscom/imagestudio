@@ -2,6 +2,22 @@
 
 A browser-based image library, photo editor and batch-processing workspace for local images. No application server, account or database is required.
 
+**[Open Image Studio](https://chris-hanscom.github.io/imagestudio/)**
+
+## Screenshots
+
+### Gallery
+
+Browse a folder, select images for batch work, and inspect file details alongside the grid.
+
+![Image Studio gallery showing a trail photo collection and the image details panel](screenshots/gallery.webp)
+
+### Image editor
+
+Crop, rotate, and adjust a photo, then download it or save it back to a folder.
+
+![Image Studio editor showing a trail photo with crop, transform, and color adjustment controls](screenshots/image-edit.webp)
+
 ## Features
 
 - Browse folders and loose images; search, sort, rate, favorite, tag and organize collections.
@@ -38,6 +54,7 @@ The supplied application processes selected files locally in the browser; it doe
 
 - `docs/index.html`: complete HTML, CSS and JavaScript application.
 - `docs/.nojekyll`: serves the static site without Jekyll processing.
+- `screenshots/` contains the gallery and editor screenshots.
 - `CHANGELOG.md`: repository packaging history.
 
 ## License
