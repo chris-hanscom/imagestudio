@@ -20,7 +20,7 @@ Open **[Image Studio](https://chris-hanscom.github.io/imagestudio/)** in your br
 2. Extract the ZIP file to a folder on your computer.
 3. Open the `docs` folder and double-click `index.html`.
 
-Image Studio opens in your default web browser. You don't need Python, a web server, or any additional setup.
+Image Studio opens in your default web browser.
 
 ## What you can do
 
@@ -50,26 +50,51 @@ Make adjustments, preview your results, and export your finished photos.
 
 ### Opening folders and images
 
-Open an entire folder to browse your image collection, or select individual images to work with. Use ratings, favorites, tags, and collections to keep your library organized. Chrome and Edge offer the best experience when working directly with folders.
+- **Open folder:** Choose your main image folder, including its subfolders. Opening a different main folder switches libraries.
+- **Add folder files:** Bring images from another folder into your current library without moving the original files.
+- **Add loose images:** Select individual images, or drag and drop image files into Image Studio.
+- **Reopen last:** Return to your previous folder when supported by your browser. This button may display the folder name instead.
 
-### Saving and loading your catalog
+Use **Favorites**, ratings, **Tags**, and **Notes** to organize your images. Create collections using the plus button next to **Collections**, then select an image and click **Add to collection**.
 
-Image Studio lets you save your catalog as a JSON file so you can return to your organized library later.
+### Saving your library
 
-1. Open your image folders and organize your images.
-2. Export your catalog as a JSON file and save it somewhere easy to find.
-3. When returning to Image Studio, import your saved JSON catalog to restore your organization.
-4. Reopen your image folders or grant folder access again if prompted by your browser.
+Image Studio remembers your tags, notes, favorites, ratings, collections, and preferences in a catalog file named `image-studio.json`.
 
-Your catalog stores library information, not copies of your images. Keep your original image folders and JSON catalog files backed up separately. Export an updated catalog after making changes to your library that you want to keep.
+With folder write permission, Image Studio automatically saves this file in your main image folder. Otherwise, it caches your changes in the browser when possible.
 
-### Settings and preferences
+To save manually, click **Save library JSON** under **Quick actions** in the left sidebar. Image Studio saves the file directly in your main folder when permitted, or downloads it for you to keep.
 
-Image Studio saves preferences in your browser. The downloaded and online versions may maintain separate settings and folder permissions. If you switch browsers or computers, use your saved catalog to restore your library and reopen the associated image folders.
+### Loading your library
+
+1. Click **Open folder** and select your original image folder, or use **Reopen last** when available.
+2. If `image-studio.json` is already in the root of that folder, Image Studio loads it automatically when accessible.
+3. If you saved the catalog elsewhere, click **Load library JSON** under **Quick actions** and select your saved JSON file.
+
+Keep your original image filenames and relative folder paths intact so the saved catalog information can match your images. Loading a catalog replaces the current catalog and collections; it does not import the images themselves.
+
+### Settings and portable backups
+
+Click the **Settings** icon in the top toolbar to open **Library settings**. Here you can choose your **Default export format** (JPEG, PNG, or WebP) and **Default export quality**.
+
+The settings window also provides three options:
+
+- **Download portable catalog backup:** Downloads `image-studio-backup.json` to keep as a separate backup or transfer to another computer.
+- **Export JSON settings + catalog:** Saves your catalog and preferences to `image-studio.json`, directly in your main folder when permitted or as a download.
+- **Import JSON settings + catalog:** Restores your catalog and preferences from a saved JSON file.
+
+JSON files contain your organization and preferences, not the actual photos or edited image files. Back up your images separately. If you switch browsers or computers, open the corresponding image folder before importing your catalog.
 
 ### Saving edited images
 
-Download individual edited images, export multiple images together as a ZIP file, or save directly to a folder when your browser supports it and you have granted permission. Keep backups of original images when saving changes to existing files.
+Select an image and click **Edit image**, or double-click its thumbnail to open the editor. Choose JPEG, PNG, or WebP as the output format, then use:
+
+- **Download:** Download an edited copy of the image.
+- **Save to folder:** Save an edited copy alongside the original when folder write access is available. With read-only imports, Image Studio uses a download instead.
+
+To resize or convert multiple images at once, select them in the gallery, click **Batch**, choose your output settings, and click **Export ZIP**.
+
+Your original images are preserved when exporting edited copies or processing images in batches.
 
 ## Browser and privacy notes
 
@@ -77,7 +102,7 @@ Image Studio works with your selected images locally in your browser; it does no
 
 When opened directly from your computer, you can still edit images and download your results. Saving changes directly back into a folder depends on browser support and permissions and may require using the hosted version instead.
 
-An internet connection is needed to load some interface and ZIP-export libraries, including when opening the HTML file from your computer. Browser preferences and folder permissions may be separate between the downloaded and online versions. 
+Some interface icons and ZIP export rely on libraries loaded over the internet. If the ZIP library is unavailable, Image Studio can download up to 20 batch-selected images individually instead. Browser preferences and folder permissions may be separate between the downloaded and online versions.
 
 ## License
 
