@@ -1,5 +1,70 @@
 # Changelog
 
+## 3.0.2
+
+- Anchored the Close editor button at the far right, outside the scrollable toolbar.
+- Added a dedicated close tooltip, subtle red hover and confirmation for unsaved edits or pending previews.
+- Preserved the existing workspace tools and direct-file operation.
+
+## 3.0.1
+
+- Replaced both previous comparison controls with one draggable, keyboard-accessible before/after wipe on the image.
+- Added geometry-aware original alignment for crop, resize, rotation, flip and straightening, including undo/redo.
+- Added zoom-aware pixel rulers, cursor indicators, and crop extent highlights.
+- Added draggable horizontal and vertical guides, snapping for crop boundaries and text/watermark positions, and a rule-of-thirds grid.
+- Added View options, persisted in library preferences and JSON. Guides are temporary, and all workspace overlays are excluded from image exports.
+
+## 3.0.0
+
+- Redesigned editor with left tool rail, contextual and collapsible right settings, neutral canvas and persistent tool selection.
+- Added Dark, Light and System appearance preferences, included in catalog JSON.
+- Added RGB histogram, grouped adjustments, sharpening, local contrast, noise reduction and vignette.
+- Added straighten, zoom, pan, size presets, comparison slider, image-based look and frame previews, draggable text and reusable watermark controls.
+- Retained unified manual and native Smart Crop, adjustable crop grips and existing library/export workflows.
+- Updated documentation; screenshots depict the earlier interface.
+
+## 2.2.4
+
+- Unified manual and Smart cropping into one compact panel with a single Apply crop button.
+- Removed the redundant Manual mode button; Select crop starts manual selection directly.
+- Smart displays subject selection and margin instead of the manual aspect ratio selector.
+- Added a shared Cancel action and consistent crop state reset.
+- Retained the existing native detection engine and editable crop grips.
+
+## 2.2.3
+
+- Added eight draggable crop grips and movable crop rectangles in Smart and Manual modes, with image bounds and aspect-ratio constraints.
+- Added Reset crop box to restore the automatic suggestion.
+- Improved native subject proposals using regional contrast and cross-threshold agreement, with a penalty for oversized crops.
+- Combined strongly overlapping, similarly ranked proposals to reduce clipped subject extremities.
+- Reused the processed image during grip dragging and kept the manual crop preview consistent with image adjustments.
+- Updated user documentation and version.
+
+## 2.2.2
+
+- Rebuilt native Smart Crop detection using background connectivity, color and texture cues, multi-scale region grouping and robust boundary estimation.
+- Added separate simple-background analysis, conservative subject boundary padding, and suppression of weak or overlapping candidates.
+- Increased analysis preview to 384 px while retaining cached results and full-resolution crops.
+- Suppressed all-subjects suggestions that cover nearly the entire image.
+- Retained the compact Smart button, adjustable margin, manual crop, and dependency-free detection.
+
+## 2.2.1
+
+- Replaced model-based detection with dependency-free JavaScript subject analysis on a maximum 320 px preview.
+- Removed AI runtime and model downloads from Smart Crop.
+- Added cached, ranked subject suggestions; retained full-resolution crops, margin, aspect ratio, selection and Undo.
+- Shortened the crop mode button to Smart and kept both mode buttons on one line.
+- Updated application version and user documentation.
+
+## 2.2.0
+
+- Added Smart Crop with local COCO-SSD object detection, automatic subject selection, click-to-select objects, previous/next controls, and an all-objects option.
+- Added live crop preview, adjustable 20 px default margin, aspect ratio support, and Undo integration.
+- Added a saved Smart Crop margin preference without changing the catalog schema.
+- Separated CSS and JavaScript into assets, using classic scripts to retain direct-file and GitHub Pages compatibility without a build step.
+- Updated the user-facing README and application version.
+- Retained manual cropping and existing library, editor, and export features.
+
 ## Initial GitHub Pages packaging
 
 - Preserved the supplied ImageStudio.html application unchanged as docs/index.html.
