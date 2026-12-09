@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.5.5
+
+- Removed the oversized welcome heading icon and tightened the top spacing.
+
+## 3.5.4
+
+- Added a welcome workspace with direct image editing, drag-and-drop, clipboard paste and folder browsing.
+- Added recent folder shortcuts, an Open menu and a home button.
+- Added expandable folder navigation, breadcrumbs, list view, sidebar resizing and toggles, thumbnail sizing, context actions and range selection.
+- Added previous/next image navigation with unsaved-change protection.
+- Preserved the current catalog when adding loose images. 
+
 ## 3.5.3
 
 - Reduced editor property input heights, padding and vertical spacing.

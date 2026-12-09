@@ -1,6 +1,6 @@
 # Image Studio
 
-**Version 3.5.3**
+**Version 3.5.5**
 
 **Organize, edit, and process your images right in your browser.**
 
@@ -23,6 +23,14 @@ Open **[Image Studio](https://chris-hanscom.github.io/imagestudio/)** in your br
 3. Open the `docs` folder and double-click `index.html`.
 
 Image Studio opens in your default web browser. Keep the `assets` folder alongside `index.html`. No Python, installation, or local server is required.
+
+## Start editing or browsing
+
+Choose **Edit an image** to open a photo directly in the editor, or drop a single image onto that card. Dropping multiple images opens the gallery. You can also paste an image with Ctrl+V (Cmd+V on Mac), or use **Paste image** if your browser supports clipboard access.
+
+Choose **Browse a folder** to open a library. The welcome screen also offers recent folders, project opening and library JSON loading. Recent folders may require reselecting the folder to grant access again. Use the home icon to return to the welcome screen without closing your library.
+
+The library supports grid and list views, expandable subfolders, breadcrumb paths, Shift-click range selection, resizable and collapsible sidebars, thumbnail sizing and right-click image actions. When editing from a gallery, use the previous and next controls beside the filename to move between images.
 
 ## What you can do
 
