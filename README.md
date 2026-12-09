@@ -20,7 +20,7 @@ Open **[Image Studio](https://chris-hanscom.github.io/imagestudio/)** in your br
 2. Extract the ZIP file to a folder on your computer.
 3. Open the `docs` folder and double-click `index.html`.
 
-Image Studio opens in your default web browser. You don't need Python, a web server, or any additional setup.
+Image Studio opens in your default web browser.
 
 ## What you can do
 
