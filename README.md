@@ -1,6 +1,6 @@
 # Image Studio
 
-**Version 3.0.2**
+**Version 3.5.2**
 
 **Organize, edit, and process your images right in your browser.**
 
@@ -29,7 +29,9 @@ Image Studio opens in your default web browser. Keep the `assets` folder alongsi
 - **Browse and organize:** Open image folders or individual photos, then search, sort, rate, favorite, and tag your images.
 - **View image details:** Check dimensions, file information, and supported JPEG camera and date metadata.
 - **Find duplicates:** Identify duplicate images and preview files before taking action.
-- **Edit photos:** Automatically crop around suggested subjects with Smart Crop, crop manually, resize, rotate, flip, fine-tune color and tone, apply looks, and add frames or text.
+- **Edit photos:** Smart Crop, manual crop, resize, perspective correction, color and tone adjustments, one-click looks, retouching, local masks and transparency tools.
+- **Create visual content:** Add editable titles, captions, arrows, callouts, shapes, freehand strokes, frames and watermarks.
+- **Save editable projects:** Continue editing from a portable `.istudio` project, and reuse adjustment recipes for batch work.
 - **Work with confidence:** Undo and redo changes, and compare your edits with the original image.
 - **Process multiple images:** Select photos for batch work and export results together as a ZIP file.
 - **Keep your organization:** Save and restore your image catalog and preferences.
@@ -50,22 +52,46 @@ Make adjustments, preview your results, and export your finished photos.
 
 ## Photo editing workspace
 
-Choose a tool from the left toolbar; its controls appear on the right. Click the active tool again or use the settings-panel toggle to expand the canvas. The top toolbar contains Undo, Redo, Compare, Reset and View. The Close editor (×) button stays at the far right, even in narrow windows. If you have unsaved edits or a pending preview, closing prompts for confirmation. The bottom toolbar provides zoom, Fit, 100%, output format and export controls.
+Choose a tool from the left toolbar; its controls appear on the right. Icons have readable labels underneath and the toolbar scrolls when needed. Click the active tool again or use the settings-panel toggle to expand the canvas. The top toolbar contains Undo, Redo, Compare, Reset and View. The Close editor (×) button stays at the far right, even in narrow windows. If you have unsaved edits or a pending preview, closing prompts for confirmation. The bottom toolbar provides zoom, Fit, 100%, output format and export controls.
 
-- **Adjust:** RGB histogram, Auto color, light and color corrections, sharpening, local contrast, noise reduction and vignette. Double-click a slider label to reset its current input.
+- **Select:** Click an existing object to edit, move or resize it. Press Delete to remove it; double-click text to edit directly.
+- **Adjust:** RGB histogram, automatic enhancement, light and color sliders, sharpening, clarity, noise reduction, vignette, channel tone curves and HSL color mixer. Double-click a slider label to reset that adjustment.
 - **Crop:** Manual and Smart Crop with adjustable handles.
-- **Transform:** Rotate, flip or straighten with a grid and automatic trimming of empty corners.
+- **Transform:** Rotate, flip, straighten, or select four corners to correct perspective.
 - **Resize:** Custom dimensions, aspect ratio lock and long-edge presets.
-- **Looks and Frames:** Image-based preview thumbnails and live previews; Apply commits the result.
-- **Text and Watermark:** Drag overlays on the image, adjust size and opacity, and apply. Watermarks support text or an imported image; text and style preferences can be reused.
+- **Looks:** 34 thumbnail choices, including Original, four adaptive automatic enhancements, portrait, landscape, film and monochrome styles. Click a look once to apply; adjust intensity or fine-tune in Adjust. Click Clear look to reset the global sliders.
+- **Frames:** Preview and add decorative borders, including Polaroid, as editable layers.
+- **Text:** Click on the image and type. Enter finishes editing, Shift+Enter inserts a line break, and Escape cancels. Choose a text style, size, color or opacity in the right panel.
+- **Watermark:** Add text or an imported image, then adjust its position, size and opacity.
+- **Elements:** Add arrows, lines, rectangles, ellipses, callouts, leader lines, numbered markers or highlights.
+- **Draw:** Paint freehand strokes as separate editable layers.
+- **Privacy:** Paint blur or pixelation over sensitive details. Undo removes the last stroke.
+- **Layers:** Select, reorder, hide, lock, duplicate, edit or delete overlays. Drag them on the image; selected resizable overlays have eight handles. The background photograph is separate.
+The folder menu at the far left of the editor header opens or saves projects and provides access to batch recipes. Layers are pinned to the bottom of the right sidebar. Expand or collapse the dock as needed; its compact list shows up to four rows and scrolls independently. Select a layer to edit its properties above.
 
-Use the zoom controls and drag the image to pan when zoomed in. Click **Compare** to show a draggable divider directly on the image. Drag left or right to reveal more or less of the original; click Compare again to return to normal editing. The original is aligned to the current crop, resize, rotation, flip or straighten geometry. Comparison pauses during active crop selection. Apply or cancel pending tool previews before switching tools.
+Scroll the mouse wheel over the image to zoom around the cursor. Use the zoom controls or drag the image to pan when zoomed in. Click **Compare** to show a draggable divider directly on the image. The original is aligned to affine geometry changes such as crop, resize, rotate, flip and straighten. Comparison is temporarily unavailable during active crop selection or after perspective correction, which changes the geometry nonlinearly. Undo a perspective correction to restore aligned comparison.
+
+Global adjustments and editable overlays retain their settings while switching tools. Adjustment history stores parameters and canvas references rather than copying the entire photograph for each slider change. Geometry and retouching operations still create raster checkpoints and bake the current global photo adjustments; perspective correction also flattens overlays after confirmation. The original file remains unchanged. Pending previews such as an unapplied crop should be applied or cancelled before exporting. Large images use smaller interactive adjustment previews; exports process the full working resolution.
+
+### Looks and local editing
+
+Open **Looks**, choose a category and click a thumbnail. Auto enhance, Auto exposure, Auto contrast and Auto white balance analyze the current working photograph before setting adjustment values. Other looks provide preset adjustment combinations. Use the intensity control to soften the effect. The Adjust panel keeps the values available for further changes.
+
+In **Adjust**, expand Tone curve to choose an RGB or individual color channel. Click to add a point, drag to move it, and double-click an interior point to remove it. The HSL mixer adjusts hue, saturation and luminance in overlapping color ranges.
+
+In **Privacy**, choose Blur or Pixelate, set the brush diameter, and paint over the area to obscure. These operations modify the working raster without changing the original file. For sensitive information, verify the exported result; opaque covering is safer than light blur.
+
+### Editable projects and batch recipes
+
+Choose **Project → Save project** to download an `.istudio` file containing the original image, current working raster, editable global adjustments, layers and guides. Open it again from **Project → Open project** or **Open editing project** under the library's Quick actions. Projects are portable but can be large. They are separate from the library catalog JSON, and do not include the undo/redo history.
+
+To reuse adjustments, choose **Save batch recipe…** from the folder menu, enter a recipe name and maximum long edge, and click **Save current look as recipe**. Select images in the gallery, click Batch, and choose a recipe. It restores the saved global adjustment values, tone curves, HSL settings, output size, format and quality. Recipes do not apply privacy strokes, crop geometry or overlay layers. Recipes are included in the library preferences and JSON backups.
 
 ### Rulers and guides
 
 Pixel rulers along the top and left of the workspace follow zoom and pan. They show the current image coordinates, cursor position and crop selection extents. Drag from the top ruler to create a horizontal guide, or from the left ruler to create a vertical guide. Drag an existing guide to reposition it; drag it outside the workspace to remove it, or focus it and press Delete. Crop edges, crop moves, text and watermarks can snap to guides, image edges and the center. Fixed-ratio crops retain their aspect ratio.
 
-Use **View** to show or hide rulers, guides or a rule-of-thirds grid, enable snapping, clear guides, fit the image or switch to actual size. View preferences are saved with your library settings; guides themselves are temporary for the current editor session. Rulers, guides, grid and comparison overlays are never exported.
+Use **View** to show or hide rulers, guides or a rule-of-thirds grid, enable snapping, clear guides, fit the image or switch to actual size. View preferences are saved with your library settings; guides themselves are temporary unless saved in an editable project. Rulers, guides, grid and comparison overlays are never exported.
 
 ## Smart Crop
 
@@ -84,7 +110,7 @@ To choose a different subject, click its outline or image area, use the previous
 
 Smart Crop uses native JavaScript image analysis with no AI model, external detection library, or internet connection required for detection. It analyzes a small preview and crops the full-resolution image. The detector combines background connectivity, color contrast, texture analysis and multi-scale region grouping, regional contrast and consensus-based boundary expansion to prioritize complete foreground subjects over isolated details. It uses a small preview (up to 384 pixels on the longest side), preserves the full-resolution image for cropping, and suppresses weak or overlapping suggestions. Busy backgrounds, low contrast, or overlapping subjects may produce imperfect suggestions; use Select crop when needed.
 
-The screenshots above show an earlier interface. In v3.0, select **Crop** in the left editor toolbar to access Smart Crop.
+The editor screenshot shows the earlier v3 interface; select **Crop** in the left toolbar to access Smart Crop.
 
 ## Managing your image library
 
@@ -123,7 +149,7 @@ The settings window also provides three options:
 - **Export JSON settings + catalog:** Saves your catalog and preferences to `image-studio.json`, directly in your main folder when permitted or as a download.
 - **Import JSON settings + catalog:** Restores your catalog and preferences from a saved JSON file.
 
-JSON files contain your organization and preferences, not the actual photos or edited image files. Back up your images separately. If you switch browsers or computers, open the corresponding image folder before importing your catalog.
+Library catalog JSON files contain your organization and preferences, not the actual photos or edited image files. Portable `.istudio` projects are separate and do contain image data. Back up your images separately. If you switch browsers or computers, open the corresponding image folder before importing your catalog.
 
 ### Saving edited images
 

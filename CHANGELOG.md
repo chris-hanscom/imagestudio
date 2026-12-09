@@ -1,5 +1,37 @@
 # Changelog
 
+## 3.5.2
+
+- Added native inline SVG icons for Watermark and Elements.
+- Moved Layers to a collapsible bottom dock with four compact rows and independent scrolling.
+- Added direct layer selection, duplication, ordering and deletion in the dock.
+- Moved Project to a fixed far-left dropdown, before the filename, with open, save and batch recipe actions.
+- Added an unsaved-edits indicator beside the filename.
+
+## 3.5.1
+
+- Restored readable icon-over-label toolbar buttons and vertical scrolling.
+- Added Select for direct object movement, resizing, editing and deletion.
+- Added click-to-type canvas text and double-click editing, with live text properties and consistent group opacity.
+- Moved Project controls beside the filename.
+- Removed Masks from the toolbar and simplified Retouch to Privacy blur and pixelation.
+- Retained Polaroid in the Frames gallery.
+- Added cursor-anchored mouse-wheel zoom.
+- Preserved native Canvas 2D, catalog compatibility and existing Smart Crop.
+
+## 3.5.0
+
+- Expanded Looks to 34 visual options including four adaptive automatic enhancements, categories, immediate application and intensity control.
+- Made all 14 desktop editing tools fit a height-adaptive rail; compact labels sit alongside icons at short window heights.
+- Added parameter-based adjustment history, cached photo rendering and reduced-resolution interactive adjustment previews; full-resolution export retains native Canvas 2D.
+- Added editable annotation, text, frame, watermark and freehand layers with selection handles, move, visibility, locking, duplication, ordering and deletion.
+- Added RGB/channel tone curves, eight-range HSL mixer and editable local exposure masks.
+- Added clone stamp, spot smoothing, red-eye correction, privacy blur, pixelation, connected-color background removal, transparency trimming and color sampling.
+- Added four-corner projective correction; it flattens overlays and disables aligned comparison until undone.
+- Added portable `.istudio` project save/open and reusable global-adjustment batch recipes. Projects preserve current editable state but not undo history.
+- Raster geometry and retouching still bake photo adjustments; overlays are separate except when explicitly flattened. No WebGL or new external processing dependencies.
+- Updated documentation and retained existing Smart Crop, guides, comparison, appearance and catalog compatibility.
+
 ## 3.0.2
 
 - Anchored the Close editor button at the far right, outside the scrollable toolbar.
