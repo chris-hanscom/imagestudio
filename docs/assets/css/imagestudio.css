@@ -63,3 +63,23 @@
 .project-anchor{position:relative;flex:0 0 auto}#projectToolbar{display:flex;gap:7px;align-items:center;margin:0;padding:7px 10px}.project-caret{font-size:11px}#projectMenu{position:absolute;top:calc(100% + 5px);left:0;z-index:40;width:220px;padding:5px;display:grid;gap:2px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 22px #0005}#projectMenu button{text-align:left;color:var(--text)}#projectMenu i{margin-right:6px}
 .editor-top-actions #editorTitle{flex:1 1 auto;margin-right:0!important;min-width:80px}#editorDirtyDot{font-size:10px;color:var(--accent);flex:none;margin-right:auto}.editor-top{position:relative;z-index:15}
 @media(max-height:540px){#layerList{max-height:96px}}
+
+/* v3.5.3: compact, readable editor properties (not library or dialogs). */
+#editorToolScroll{padding:12px}
+#editorToolScroll .tool-panel h2{margin-bottom:10px}
+#editorToolScroll .tool-panel h3{margin:13px 0 6px}
+#editorToolScroll .tool-panel p.subtitle{margin:0 0 10px;line-height:1.4}
+#editorToolScroll .tool-panel label{margin:8px 0 4px;line-height:1.3;align-items:center}
+#editorToolScroll .tool-panel :is(.form-control,.form-select){font-size:13px;line-height:1.35;min-height:30px;padding:5px 8px;border-radius:6px;min-width:0;max-width:100%}
+#editorToolScroll .tool-panel .form-select{padding-right:25px;margin-bottom:4px}
+#editorToolScroll .tool-panel input[type=color]{height:30px;padding:3px 5px;cursor:pointer}
+#editorToolScroll .tool-panel input[type=file]{font-size:12px;padding:4px}
+#editorToolScroll .tool-panel .form-range{margin:0;height:20px}
+#editorToolScroll .tool-panel .tool-actions{margin-top:9px;gap:5px;flex-wrap:wrap}
+#editorToolScroll .tool-panel .tool-actions button{padding:5px 8px;font-size:12px}
+#editorToolScroll .tool-panel .layer-props{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#editorToolScroll .tool-panel .layer-props>label{display:grid;grid-template-columns: minmax(76px, 42%) minmax(0,1fr);align-items:center;gap:8px;margin:0;font-size:12px;line-height:1.25}
+#editorToolScroll .tool-panel .layer-props>label>.form-control{width:100%;margin:0;min-width:0}
+#editorToolScroll .tool-panel .layer-props>.tool-actions{margin-top:4px}
+#editorToolScroll .tool-panel .adjust-group{padding-bottom:8px}
+#editorToolScroll .tool-panel .advanced-details{padding:8px 0}

@@ -1,6 +1,6 @@
 # Image Studio
 
-**Version 3.5.2**
+**Version 3.5.3**
 
 **Organize, edit, and process your images right in your browser.**
 

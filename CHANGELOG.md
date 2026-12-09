@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.3
+
+- Reduced editor property input heights, padding and vertical spacing.
+- Aligned object property labels in a consistent, vertically centered column.
+- Applied compact control styling in both appearance modes while retaining readable labels and the docked Layers panel.
+
 ## 3.5.2
 
 - Added native inline SVG icons for Watermark and Elements.
