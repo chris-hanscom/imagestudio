@@ -1,6 +1,6 @@
 # Image Studio
 
-**Version 3.6.1**
+**Version 3.6.5**
 
 **Organize, edit, and process your images right in your browser.**
 
@@ -47,7 +47,7 @@ The library supports grid and list views, expandable subfolders, breadcrumb path
 - **Find duplicates:** Identify duplicate images and preview files before taking action.
 - **Edit photos:** Smart Crop, manual crop, resize, perspective correction, color and tone adjustments, one-click looks, retouching, local masks and transparency tools.
 - **Create visual content:** Add editable titles, captions, arrows, callouts, shapes, freehand strokes, frames and watermarks.
-- **Save editable projects:** Continue editing from a portable `.istudio` project, and reuse adjustment recipes for batch work.
+- **Save editable projects:** Continue editing from a portable `.istudio` project, and reuse Actions for batch work.
 - **Work with confidence:** Undo and redo changes, and compare your edits with the original image.
 - **Process multiple images:** Select photos for batch work and export results together as a ZIP file.
 - **Keep your organization:** Save and restore your image catalog and preferences.
@@ -83,7 +83,7 @@ Choose a tool from the left toolbar; its controls appear on the right. Icons hav
 - **Draw:** Paint freehand strokes as separate editable layers.
 - **Privacy:** Paint blur or pixelation over sensitive details. Undo removes the last stroke.
 - **Layers:** Select, reorder, hide, lock, duplicate, edit or delete overlays. Drag them on the image; selected resizable overlays have eight handles. The background photograph is separate.
-The folder menu at the far left of the editor header opens or saves projects and provides access to batch recipes. Layers are pinned to the bottom of the right sidebar. Expand or collapse the dock as needed; its compact list shows up to four rows and scrolls independently. Select a layer to edit its properties above.
+The folder menu at the far left of the editor header opens or saves projects. Layers are pinned to the bottom of the right sidebar. Expand or collapse the dock as needed; its compact list shows up to four rows and scrolls independently. Select a layer to edit its properties above.
 
 Scroll the mouse wheel over the image to zoom around the cursor. Use the zoom controls or drag the image to pan when zoomed in. Click **Compare** to show a draggable divider directly on the image. The original is aligned to affine geometry changes such as crop, resize, rotate, flip and straighten. Comparison is temporarily unavailable during active crop selection or after perspective correction, which changes the geometry nonlinearly. Undo a perspective correction to restore aligned comparison.
 
@@ -97,11 +97,15 @@ In **Adjust**, expand Tone curve to choose an RGB or individual color channel. C
 
 In **Privacy**, choose Blur or Pixelate, set the brush diameter, and paint over the area to obscure. These operations modify the working raster without changing the original file. For sensitive information, verify the exported result; opaque covering is safer than light blur.
 
-### Editable projects and batch recipes
+### Editable projects and Actions
 
 Choose **Project → Save project** to download an `.istudio` file containing the original image, current working raster, editable global adjustments, layers and guides. Open it again from **Project → Open project** or **Open editing project** under the library's Quick actions. Projects are portable but can be large. They are separate from the library catalog JSON, and do not include the undo/redo history.
 
-To reuse adjustments, choose **Save batch recipe…** from the folder menu, enter a recipe name and maximum long edge, and click **Save current look as recipe**. Select images in the gallery, click Batch, and choose a recipe. It restores the saved global adjustment values, tone curves, HSL settings, output size, format and quality. Recipes do not apply privacy strokes, crop geometry or overlay layers. Recipes are included in the library preferences and JSON backups.
+Choose **Actions** in the editor or library. Create a named workflow by adding and reordering steps. Use **Create action from current edits** at the top of the editor Actions dialog to capture reusable manual adjustments, curves, HSL, Auto Improve, Levels, visible overlays and frames. Auto Improve runs adaptively on each target image. Previously baked raster edits (including crop, resize and retouch) are not captured; add their operations separately. Add **Current Color Adjustments** in the editor to automatically snapshot the open image’s adjustment values, curves, HSL and Levels. The captured values are shown in readable form and reused unchanged; to replace the snapshot, remove and re-add the step. Existing captured steps can run from the library, but new snapshots require an open image. Run, Duplicate and Delete use icon buttons with hover tooltips; custom actions retain Edit. Expand any saved action to inspect its ordered operations and settings before running it. Delete custom or built-in actions; restore hidden built-ins from the Actions dialog. Resize, Auto Improve, Smart Crop, frames, watermarks, metadata and export are separate operations. Use Output settings for format, quality, naming and optional target size; Export must be last. Library Actions operate on selected images, export a ZIP by default, and preserve originals. The action editor supports JSON import/export and built-in actions can be duplicated. Actions are stored in preferences and library backups. Old recipes are not migrated. Actions flatten the current editor image and overlays into a single raster, with pixel Undo available; exported files and metadata changes are not undone. Action recording is not included.
+
+### Image information
+
+Click the information icon beside the editor filename to edit title, description, keywords, alt text, author, copyright, credit and supported EXIF camera fields. JPEG, PNG and WebP exports embed XMP and a sanitized EXIF subset; GPS and unsupported tags are intentionally omitted, and Strip all metadata removes descriptive metadata too. Existing IPTC-IIM and maker notes are not read or preserved. Original files are unchanged. AI generation uses the optional quantized Xenova ViT-GPT2 model through Transformers.js; the first use downloads model files, and image inference is local. Titles and keywords are derived from the generated caption; review suggestions for accuracy. The model requires internet for initial setup and inference has not been validated in this build environment.
 
 ### Rulers and guides
 

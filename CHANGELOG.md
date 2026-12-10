@@ -1,5 +1,33 @@
 # Changelog
 
+## 3.6.5
+
+- Moved action naming into the builder header with inline pencil editing.
+- Added explicit plus and chevron indicators to the operation picker and an empty workflow state.
+- Separated the footer controls and kept Back on the left.
+
+## 3.6.4
+
+- Renamed Saved adjustments to Current Color Adjustments and automatically capture the open image’s settings on addition.
+- Replaced raw adjustment JSON fields and extra capture button with a readable snapshot and neutral-adjustment notice.
+- Added Run, Duplicate and Delete icon buttons with hover titles and accessible names; custom actions can be edited or duplicated.
+
+## 3.6.3
+
+- Added prominent Create action from current edits command, capturing reusable adjustments, Auto Improve, Levels, frames and visible overlays.
+- Added expandable ordered step summaries and settings for saved actions.
+- Added deletion of built-in actions with restore option; custom actions remain deletable.
+- Removed inactive Home button.
+- Previously baked raster edits are not captured automatically.
+
+## 3.6.2
+
+- Replaced Batch Recipes with configurable Actions for individual and selected-image workflows.
+- Added saved adjustment capture, sequential processing, JSON import/export, optional AI steps and output controls.
+- Added Image Information beside the filename, editable descriptive and camera metadata, and optional browser AI captioning.
+- Added sanitized EXIF and XMP writing for JPEG, PNG and WebP; original files remain unchanged.
+- Action recording, full EXIF/IPTC preservation and live AI inference validation are not included.
+
 ## 3.6.1
 
 - Interactive black, midtone and white Levels handles, numeric inputs, reset and undo.

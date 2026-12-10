@@ -14,7 +14,6 @@ function showProject352(open){menu352.classList.toggle('hidden',!open);trigger35
 trigger352.onclick=()=>showProject352(menu352.classList.contains('hidden'));
 $('projectMenuOpen').onclick=()=>{showProject352(false);$('projectOpen').click()};
 $('projectMenuSave').onclick=()=>{showProject352(false);finishText351();$('projectSave').click()};
-$('projectMenuRecipe').onclick=()=>{showProject352(false);chooseTool('project')};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.project-anchor'))showProject352(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu352.classList.contains('hidden')){e.preventDefault();e.stopImmediatePropagation();showProject352(false);trigger352.focus()}},true);
 const closeState352=editorCloseCheckpoint;editorCloseCheckpoint=function(...args){closeState352(...args);updateDirty352()};
