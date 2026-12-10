@@ -1,12 +1,20 @@
 # Image Studio
 
-**Version 3.5.5**
+**Version 3.6.1**
 
 **Organize, edit, and process your images right in your browser.**
 
 Image Studio brings an image library, photo editor, and batch-processing tools together in one workspace. Browse your photos, make adjustments, organize collections, and export finished images without installing a photo-editing application or creating an account.
 
 **[Open Image Studio](https://chris-hanscom.github.io/imagestudio/)**
+
+## Auto Improve
+
+In the editor, open **Adjust** and click **Auto Improve**. Image Studio analyzes the photograph, then applies conservative, image-specific color, tonal and detail corrections. Check **Color correction only** to restrict the operation to neutral color balance without changing exposure, contrast, saturation or detail. Processing status appears while the operation runs. Adjust **Strength** afterward, use the existing top-toolbar **Compare**, or Undo the operation. The original is preserved; corrections are stored with editable projects until a raster operation bakes them into the working image. Color correction uses likely neutral patches and luminance-based tonal correction rather than assuming the entire scene should be gray. It may intentionally leave some photographs unchanged. For suitable opaque images up to 1.5 megapixels, Auto Improve can request pretrained MAXIM denoising or deblurring via TensorFlow.js and UpscalerJS. The first use requires internet access for the runtime and model weights; model loading or inference may take considerable time. If a model fails or its output exceeds conservative quality bounds, native corrections remain available. No image is uploaded. AI results are blended conservatively, included in Strength and saved with editable projects. Color correction only never loads AI. This does not reconstruct missing details, repair scratches or colorize.
+
+**Levels:** Drag the black, gray and white triangular handles below the input histogram or enter values directly. Double-click a handle or use the reset icon to restore defaults. Auto Improve exposes its tonal settings through these controls. Changes are undoable.
+
+Optional model references: [MAXIM denoising](https://upscalerjs.com/models/available/denoising/maxim-denoising/), [MAXIM deblurring](https://upscalerjs.com/models/available/deblurring/maxim-deblurring/), [TensorFlow.js](https://www.tensorflow.org/js). Third-party scripts execute in the page; review their trust before working with sensitive images. The optional model path requires real-device validation.
 
 ## Getting started
 

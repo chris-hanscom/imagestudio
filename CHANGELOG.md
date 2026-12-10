@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.6.1
+
+- Interactive black, midtone and white Levels handles, numeric inputs, reset and undo.
+- Auto Improve exposes its tonal correction values and retains adaptive native correction.
+- Minimum visible processing feedback, genuine stages and cancellation.
+- Optional on-demand TensorFlow.js/MAXIM denoising and deblurring for selected small opaque images; native fallback and conservative result blending.
+- AI raster retained as an editable strength-controlled asset in projects. Model download and inference require independent browser validation.
+
+## 3.6.0
+
+- Added one-click Auto Improve in Adjust, with adaptive color balance, tonal recovery and conservative detail correction.
+- Added Color correction only, processing feedback, strength control and Undo support.
+- Retained the existing Compare toolbar control; no duplicate control or new processing dependency.
+
 ## 3.5.5
 
 - Removed the oversized welcome heading icon and tightened the top spacing.
