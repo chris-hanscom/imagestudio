@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.6.15
+
+- Show the current corrected photo histogram, including automatic and manual Levels changes, rather than a cached input snapshot. Keep manual Levels independent.
+- Improve faded-photo black-point recovery using robust shadow percentiles, a protected toe and gamma constrained by both shadow and midtone targets in both automatic modes.
+- Sample histogram pixels without interpolation on large images; use exact pixels on smaller images.
+
+## 3.6.14
+
+- Simplify Auto Improve by hiding automatic tonal parameters from the interface. Keep the automatic correction engine, independent adjustment layer, result summary, strength slider and manual Levels unchanged. Color & Tone Only remains unchecked by default.
+
+## 3.6.13
+
+- Refine automatic color balance using regional, multi-tone neutral evidence and conservative chroma correction. Protect shadows, highlights and saturated colors; reserve soft tonal tails in full Auto Improve.
+- Replace Color Correction Only with Color & Tone Only: conventional adaptive color, tonal range and midtone corrections, restrained saturation recovery and no detail processing or AI. Enforce this mode at the pixel pipeline and expose editable automatic tonal settings, separate from manual Levels. Use the same automatic-before-manual processing order in the editor and captured Actions.
+- Expose automatic correction as an editable, fixed-position adjustment layer with visibility, strength and removal controls. Retain the plan and optional AI raster in editable projects; rerunning replaces rather than stacks the automatic layer.
+- Prevent channel clipping from AI detail blending.
+- Preserve automatic correction and manual photo settings through crop, resize, rotation and flips (except legacy masked projects). Transform the accepted AI raster with the same geometry. Retouch, perspective and other raster commits can still bake the adjustment; Undo restores its editable state.
+- Align captured Action ordering with the editor and combine manual Levels with other manual adjustments into one step.
+
 ## 3.6.12
 
 - Draw Resize Fit into previews on a shared scale, accurately representing relative output dimensions for landscape, portrait and square images.

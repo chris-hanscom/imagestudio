@@ -1,37 +1,81 @@
 'use strict';
-/* Adaptive photo correction: no models, network requests or external dependencies. */
+/* Conservative automatic correction for rendered sRGB photographs. No scene-average gray-world assumption. */
 const AutoImprove = (()=>{
  const clamp=(x,a=0,b=255)=>Math.min(b,Math.max(a,x));
  const lum=(r,g,b)=>.2126*r+.7152*g+.0722*b;
- function analyze(d,w,h,colorOnly=false){
-  const hist=new Uint32Array(256),tiles=Array.from({length:16},()=>({n:0,r:0,g:0,b:0}));let count=0,gray=0,sat=0,flat=0,noise=0,edges=0,edgeTotal=0;
-  const y=new Float32Array(w*h);for(let p=0;p<y.length;p++){const i=p*4;y[p]=lum(d[i],d[i+1],d[i+2]);if(d[i+3]<250)continue;const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),v=y[p],ch=mx-mn;hist[Math.round(v)]++;count++;sat+=ch;if(ch<=5)gray++;
-   // Only use plausible neutral patches, not the average hue of a colorful scene.
-   if(v>50&&v<235&&mn>30&&ch<Math.min(65,v*.4)){const t=tiles[Math.min(3,Math.floor(p%w*4/w))+4*Math.min(3,Math.floor(Math.floor(p/w)*4/h))];t.n++;t.r+=r-v;t.g+=g-v;t.b+=b-v;}
+ const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+ const median=a=>{const s=[...a].sort((a,b)=>a-b),n=s.length;return n?(s[(n-1)>>1]+s[n>>1])/2:0};
+ const neutralPlan=(colorOnly=false)=>({version:2,colorOnly,offset:[0,0,0],slope:[0,0,0],black:0,white:255,gamma:1,saturation:1,noise:0,sharp:0,monochrome:false,softLevels:!colorOnly,actions:[]});
+ // Centralize mode restrictions; also sanitize plans loaded from older projects.
+ function normalize(p,colorOnly=p?.colorOnly===true){const n={...neutralPlan(colorOnly),...p,colorOnly};const num=(v,d,a,b)=>Number.isFinite(v)?clamp(v,a,b):d;n.offset=[0,1,2].map(k=>num(p?.offset?.[k],0,-60,60));n.slope=[0,1,2].map(k=>num(p?.slope?.[k],0,-.35,.35));n.black=num(n.black,0,0,254);n.white=num(n.white,255,n.black+1,255);n.gamma=num(n.gamma,1,.1,3);n.saturation=num(n.saturation,1,0,2);n.noise=num(n.noise,0,0,1);n.sharp=num(n.sharp,0,0,1);if(n.monochrome){n.offset=[0,0,0];n.slope=[0,0,0];n.saturation=1}if(colorOnly){if(n.colorTone===true)Object.assign(n,{noise:0,sharp:0,softLevels:true});else Object.assign(n,{black:0,white:255,gamma:1,saturation:1,noise:0,sharp:0,softLevels:false})}return n}
+ function hasEffect(p){return !!p&&(p.offset.some(v=>Math.abs(v)>.05)||p.slope.some(v=>Math.abs(v)>.0005)||p.black!==0||p.white!==255||p.gamma!==1||p.saturation!==1||p.noise>0||p.sharp>0)}
+ function describe(p){const a=[];if(p.offset.some(v=>Math.abs(v)>.05)||p.slope.some(v=>Math.abs(v)>.0005))a.push('Color balance corrected');if(p.black||p.white!==255)a.push('Tonal range recovered');if(p.gamma!==1)a.push(p.gamma>1?'Midtones brightened':'Midtones darkened');if(p.saturation!==1)a.push('Muted color gently enhanced');if(p.noise)a.push('Noise reduced');if(p.sharp)a.push('Fine detail sharpened');return a}
+ function analyze(d,w,h,mode=false){
+  const colorTone=mode==='colorTone',colorOnly=mode===true||colorTone;
+  const p={...neutralPlan(colorOnly),colorTone,softLevels:!colorOnly||colorTone},hist=new Uint32Array(256),tiles=Array.from({length:16},()=>({n:0,v:0,c:[0,0,0],bins:Array.from({length:4},()=>({n:0,v:0,c:[0,0,0]}))}));
+  let count=0,gray=0,sat=0,highChroma=0,neutralPixels=0,clipped=0,flat=0,noise=0,edges=0,edgeTotal=0;const y=new Float32Array(w*h);
+  for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],v=lum(r,g,b),pixel=i/4;y[pixel]=v;if(d[i+3]<250)continue;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),ch=mx-mn;hist[Math.round(v)]++;count++;sat+=ch;if(ch<=5)gray++;if(ch>55)highChroma++;if(mn<3||mx>252)clipped++;
+   // Opaque, unclipped, plausible neutrals across multiple regions and brightness bands.
+   if(v>=48&&v<=229&&mn>=25&&mx<=245&&ch<Math.min(66,12+v*.33)){
+    const t=tiles[Math.min(3,Math.floor(pixel%w*4/w))+4*Math.min(3,Math.floor(Math.floor(pixel/w)*4/h))],bin=t.bins[Math.min(3,Math.floor((v-48)/46))],chroma=[r-v,g-v,b-v];for(const a of [t,bin]){a.n++;a.v+=v;for(let k=0;k<3;k++)a.c[k]+=chroma[k]}neutralPixels++;
+   }
   }
-  if(!count)return {offset:[0,0,0],black:0,white:255,gamma:1,saturation:1,noise:0,sharp:0,monochrome:false,actions:[]};
-  const q=f=>{let s=0;for(let i=0;i<256;i++){s+=hist[i];if(s>=Math.max(1,count*f))return i}return 255};
-  const lo=q(.005),hi=q(.995),med=q(.5),span=hi-lo,monochrome=gray/count>.97;
-  const valid=tiles.filter(t=>t.n>=Math.max(8,count*.006)),median=a=>{a.sort((a,b)=>a-b);return a[Math.floor(a.length/2)]||0};
-  let offset=[0,0,0];if(!monochrome&&valid.length>=4&&valid.reduce((n,t)=>n+t.n,0)>count*.12){const keys=['r','g','b'];const m=keys.map(k=>median(valid.map(t=>t[k]/t.n)));const agreement=valid.filter(t=>keys.every((k,j)=>Math.abs(t[k]/t.n-m[j])<9)).length/valid.length;if(agreement>=.65&&Math.max(...m)-Math.min(...m)>5)offset=m.map(v=>clamp(-v*.75,-22,22));}
-  // Avoid aggressively stretching deliberately low-key/high-key or nearly uniform photographs.
-  const black=!colorOnly&&span>35&&lo>8&&med>45?Math.min(35,(lo-3)*.65):0;
-  const white=!colorOnly&&span>35&&hi<245&&med<210?255-Math.min(42,(252-hi)*.65):255;
-  const gamma=!colorOnly&&span>45&&med<85&&hi>110?1+Math.min(.23,(85-med)/240):1;
-  const saturation=!colorOnly&&!monochrome&&span<180&&sat/count>9&&sat/count<38?1.06:1;
-  if(!colorOnly){for(let yy=1;yy<h-1;yy++)for(let xx=1;xx<w-1;xx++){const p=yy*w+xx;if(d[p*4+3]<250||[p-1,p+1,p-w,p+w].some(k=>d[k*4+3]<250))continue;const a=y[p-1],b=y[p+1],c=y[p-w],e=y[p+w],v=y[p],range=Math.max(a,b,c,e)-Math.min(a,b,c,e),res=Math.abs(v-(a+b+c+e)/4);if(range<14){flat++;noise+=Math.min(20,res)}if(range>18){edges++;edgeTotal+=range}}}
-  const ns=flat>count*.12?noise/flat:0;const denoise=!colorOnly&&ns>3.3?Math.min(.45,(ns-2.5)*.07):0;
-  const sharp=!colorOnly&&edges>count*.025&&edgeTotal/edges<48&&ns<5?.20:0;
-  const actions=[];if(offset.some(v=>Math.abs(v)>2))actions.push('Color cast reduced');if(black||white!==255)actions.push('Tonal range recovered');if(gamma!==1)actions.push('Midtones brightened');if(saturation!==1)actions.push('Faded color gently enhanced');if(denoise)actions.push('Noise reduced');if(sharp)actions.push('Fine detail sharpened');
-  return {offset,black,white,gamma,saturation,noise:denoise,sharp,monochrome,actions,metrics:{noise:ns,edgeDensity:edges/count,edgeContrast:edges?edgeTotal/edges:0,span,median:med}};
+  if(!count)return p;
+  const q=f=>{let s=0;for(let i=0;i<256;i++){s+=hist[i];if(s>=Math.max(1,Math.ceil(count*f)))return i}return 255};
+  const lo=q(.002),hi=q(.998),med=q(.5),span=hi-lo,q10=q(.1),q90=q(.9);p.monochrome=gray/count>.985;
+  const valid=tiles.filter(t=>t.n>=Math.max(8,count*.004)).map(t=>({v:t.v/t.n,c:t.c.map(c=>c/t.n),bins:t.bins.filter(b=>b.n>=Math.max(5,t.n*.08)).map(b=>({v:b.v/b.n,c:b.c.map(c=>c/b.n)}))}));
+  if(!p.monochrome&&valid.length>=4&&neutralPixels/count>=.10){
+   const center=[0,1,2].map(k=>median(valid.map(t=>t.c[k]))),anchor=median(valid.map(t=>t.v)),spread=Math.max(...center)-Math.min(...center);
+   const consistent=valid.filter(t=>t.c.every((c,k)=>Math.abs(c-center[k])<=Math.max(7,Math.abs(center[k])*.50)));
+   // Avoid global color shifts based on a single flat colored object or a strongly colored scene.
+   const bins=consistent.flatMap(t=>t.bins),range=bins.length?Math.max(...bins.map(t=>t.v))-Math.min(...bins.map(t=>t.v)):0;
+   const confidence=consistent.length/valid.length,neutralShare=neutralPixels/count;
+   if(confidence>=.70&&spread>5&&range>=26&&q90-q10>=22){
+    const strength=.87*smooth(5,13,spread)*(.65+.35*smooth(.1,.4,neutralShare))*(1-.35*smooth(.35,.85,highChroma/count));
+    // Robust chroma-vs-brightness fit: a cast can be approximately additive (faded scan)
+    // or proportional to brightness (illumination). Fit only if supported across tones.
+    const slopes=[0,1,2].map(k=>{const pairs=[];for(let i=0;i<bins.length;i++)for(let j=i+1;j<bins.length;j++){const delta=bins[j].v-bins[i].v;if(Math.abs(delta)>=28)pairs.push((bins[j].c[k]-bins[i].c[k])/delta)}return clamp(median(pairs),-.25,.25)});
+    const fitted=[0,1,2].map(k=>median(bins.map(t=>t.c[k]-slopes[k]*(t.v-anchor))));
+    // Keep the fitted correction centered on the regional consensus, with a conservative limit.
+    p.offset=fitted.map((v,k)=>clamp(-clamp(v,center[k]-7,center[k]+7)*strength,-27,27));p.slope=slopes.map(v=>-v*strength);p.anchor=anchor;
+    if(Math.max(...p.offset)-Math.min(...p.offset)<2){p.offset=[0,0,0];p.slope=[0,0,0]}
+   }
+  }
+  if(!colorOnly||colorTone){
+   // Robust tails plus a soft toe/shoulder keep non-clipped extremes recoverable.
+   // A lifted shadow floor in a faded scan needs a stronger black-point recovery.
+   // Percentiles exclude isolated dark pixels; the soft toe preserves those pixels.
+   const lifted=span>55&&lo>=24&&q(.01)>=lo&&med>lo+9;
+   p.black=span>35&&lo>8&&med>45?(lifted?Math.min(72,q(.01)-2,med-12):Math.min(30,(lo-3)*.62)):0;
+   p.white=span>35&&hi<245&&med<210?255-Math.min(36,(252-hi)*.62):255;
+   p.gamma=span>55&&med<85&&hi>145&&q90>115?1+Math.min(.23,(85-med)/200):span>55&&med>180&&lo<100&&q10<140?1-Math.min(.16,(med-180)/300):1;
+   // Preserve the mood of a dark photograph while restoring actual black density.
+   // Solve gamma against both the median and the low tail; full median compensation
+   // would lift the restored shadows back into gray. Keep a small protected toe.
+   if(lifted&&p.black>0){
+    const toe=Math.min(12,p.black*.48),shoulder=Math.min(12,(255-p.white)*.48),range=255-toe-shoulder;
+    const solve=(input,output)=>Math.log(clamp((input-p.black)/(p.white-p.black),.001,.999))/Math.log(clamp((output-toe)/range,.01,.99));
+    const target=med<115?med*.80:med*.92;
+    const shadow=q(.01),shadowTarget=Math.min(28,Math.max(18,shadow*.43));
+    p.gamma=clamp(Math.min(solve(med,target),shadow>p.black?solve(shadow,shadowTarget):3),.85,1.65);
+   }
+   p.saturation=!p.monochrome&&span<180&&sat/count>9&&sat/count<38&&highChroma/count<.12?1.045:1;
+   if(!colorOnly){for(let yy=1;yy<h-1;yy++)for(let xx=1;xx<w-1;xx++){const i=yy*w+xx;if(d[i*4+3]<250||d[(i-1)*4+3]<250||d[(i+1)*4+3]<250||d[(i-w)*4+3]<250||d[(i+w)*4+3]<250)continue;const a=y[i-1],b=y[i+1],c=y[i-w],e=y[i+w],v=y[i],range=Math.max(a,b,c,e)-Math.min(a,b,c,e),res=Math.abs(v-(a+b+c+e)/4);if(range<14){flat++;noise+=Math.min(20,res)}if(range>18){edges++;edgeTotal+=range}}
+   const ns=flat>count*.12?noise/flat:0;p.noise=ns>3.3?Math.min(.40,(ns-2.5)*.07):0;p.sharp=edges>count*.025&&edgeTotal/edges<48&&ns<3.3?.16:0;p.metrics={noise:ns,edgeDensity:edges/count,edgeContrast:edges?edgeTotal/edges:0,span,median:med,clipped:clipped/count};}
+  }
+  p.actions=describe(p);return p;
  }
- function apply(d,w,h,p,strength=100){const s=clamp(strength,0,100)/100;if(!s||!p||!p.actions.length)return;const off=p.offset;const table=new Float32Array(256);for(let i=0;i<256;i++){const t=clamp((i-p.black)/(p.white-p.black),0,1);table[i]=255*Math.pow(t,1/p.gamma)}
-  // Color correction uses a luminance-preserving chroma shift, tapered near black/white.
-  // Levels operate on luminance, and gamut compression preserves hue instead of clipping channels independently.
-  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const r=d[i],g=d[i+1],b=d[i+2],v=lum(r,g,b),taper=Math.min(1,v/40,(255-v)/40),target=p.black===0&&p.white===255&&p.gamma===1?v:table[Math.round(v)],dr=(r-v+off[0]*taper)*p.saturation,dg=(g-v+off[1]*taper)*p.saturation,db=(b-v+off[2]*taper)*p.saturation;const bias=lum(dr,dg,db),a=dr-bias,c=dg-bias,e=db-bias;const max=Math.max(a,c,e,0),min=Math.min(a,c,e,0),k=Math.min(1,max?(255-target)/max:1,min?target/-min:1);d[i]=r+s*(target+a*k-r);d[i+1]=g+s*(target+c*k-g);d[i+2]=b+s*(target+e*k-b);}
-  if(!(p.noise||p.sharp))return;
-  const src=new Uint8ClampedArray(d);for(let yy=1;yy<h-1;yy++)for(let xx=1;xx<w-1;xx++){const i=(yy*w+xx)*4;if(src[i+3]<250)continue;const v=lum(src[i],src[i+1],src[i+2]);let sum=0,n=0,near=0,nn=0;for(const j of [i-4,i+4,i-w*4,i+w*4]){if(src[j+3]<250)continue;const l=lum(src[j],src[j+1],src[j+2]);sum+=l;n++;if(Math.abs(l-v)<22){near+=l;nn++}}if(!n)continue;let delta=(nn? (near/nn-v)*p.noise:0)+clamp((v-sum/n)*p.sharp,-8,8);delta*=s;const lower=-Math.min(src[i],src[i+1],src[i+2]),upper=255-Math.max(src[i],src[i+1],src[i+2]);delta=clamp(delta,lower,upper);for(let k=0;k<3;k++)d[i+k]=src[i+k]+delta;}
+ // Map the main tonal range while reserving a small output range for the tails.
+ // Manual Levels retain conventional hard black/white point behavior.
+ function tone(v,p){if(!p.black&&p.white===255&&p.gamma===1)return v;const b=p.black,w=p.white,g=p.gamma;if(!p.softLevels)return 255*Math.pow(clamp((v-b)/(w-b),0,1),1/g);const toe=b>0?Math.min(12,b*.48):0,shoulder=w<255?Math.min(12,(255-w)*.48):0;if(v<b)return toe*v/b;if(v>w)return 255-shoulder*(255-v)/(255-w);return toe+(255-toe-shoulder)*Math.pow(clamp((v-b)/(w-b),0,1),1/g)}
+ function apply(d,w,h,raw,strength=100){const s=clamp(Number.isFinite(+strength)?+strength:100,0,100)/100;if(!s||!raw)return;const p=normalize(raw);if(!hasEffect(p))return;const off=p.offset,sl=p.slope,anchor=Number.isFinite(p.anchor)?p.anchor:128,cast=off.some(v=>v!==0)||sl.some(v=>v!==0),tonal=p.black!==0||p.white!==255||p.gamma!==1,table=new Float32Array(256);for(let i=0;i<256;i++)table[i]=tone(i,p);
+  // Preserve display-referred luma (Rec.709 weights) for color-only. Scale the
+  // chroma vector as a whole to fit gamut; avoid independent channel clipping.
+  // Saturated subjects and near-black/white pixels receive less correction.
+  if(cast||tonal||p.saturation!==1)for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const r=d[i],g=d[i+1],b=d[i+2],v=lum(r,g,b),ch=Math.max(r,g,b)-Math.min(r,g,b),taper=raw.version===2?smooth(4,48,v)*(1-smooth(205,254,v))*(1-.75*smooth(45,145,ch)):Math.min(1,v/40,(255-v)/40),j=Math.floor(v),target=tonal?table[j]+(table[Math.min(255,j+1)]-table[j])*(v-j):v,vibrance=1+(p.saturation-1)*(1-smooth(38,100,ch));const dr=(r-v+clamp(off[0]+sl[0]*(v-anchor),-35,35)*taper)*vibrance,dg=(g-v+clamp(off[1]+sl[1]*(v-anchor),-35,35)*taper)*vibrance,db=(b-v+clamp(off[2]+sl[2]*(v-anchor),-35,35)*taper)*vibrance,bias=lum(dr,dg,db),a=dr-bias,c=dg-bias,e=db-bias,max=Math.max(a,c,e,0),min=Math.min(a,c,e,0),k=Math.min(1,max?(255-target)/max:1,min?target/-min:1);d[i]=r+s*(target+a*k-r);d[i+1]=g+s*(target+c*k-g);d[i+2]=b+s*(target+e*k-b)}
+  if(!(p.noise||p.sharp))return;const src=new Uint8ClampedArray(d);
+  for(let yy=1;yy<h-1;yy++)for(let xx=1;xx<w-1;xx++){const i=(yy*w+xx)*4;if(src[i+3]<250)continue;const v=lum(src[i],src[i+1],src[i+2]);let sum=0,n=0,near=0,nn=0;for(const j of [i-4,i+4,i-w*4,i+w*4]){if(src[j+3]<250)continue;const l=lum(src[j],src[j+1],src[j+2]);sum+=l;n++;if(Math.abs(l-v)<22){near+=l;nn++}}if(!n)continue;const detail=v-sum/n;let delta=(nn?(near/nn-v)*p.noise:0)+clamp(detail*p.sharp,-6,6)*smooth(2,8,Math.abs(detail));delta*=s;delta=clamp(delta,-Math.min(src[i],src[i+1],src[i+2]),255-Math.max(src[i],src[i+1],src[i+2]));for(let k=0;k<3;k++)d[i+k]=src[i+k]+delta;}
  }
- return {analyze,apply};
+ return {analyze,apply,normalize,hasEffect,describe,tone};
 })();
 if(typeof module!=='undefined')module.exports=AutoImprove;
