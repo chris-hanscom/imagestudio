@@ -1,3 +1,11 @@
+## 3.6.16
+
+- Broaden AI restoration eligibility for moderate noise and softness; increase bounded restoration blending and report skipped, accepted or unavailable AI. Keep native fallback and existing size/alpha guards. Real model inference remains unverified.
+
+- Candidate-based automatic color and tone correction with output clipping and tonal checks, tone-dependent RGB residual correction, conservative skin-color heuristic and optional smoothed monotone tonal curves.
+- Levels histogram displays the current photo and a faint pre-manual-Levels reference when manual Levels are active.
+- Existing correction modes and shared Actions pipeline retained.
+
 # Changelog
 
 ## 3.6.15

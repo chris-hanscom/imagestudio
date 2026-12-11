@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
 const supported=/\.(png|jpe?g|webp|gif|bmp|avif|svg)$/i;
 const STORAGE='ImageStudioFileV2';
-const VERSION='3.6.15';const defaults={format:'image/jpeg',quality:.92,thumb:178,smartMargin:20,editorTool:"adjust",appearance:"dark",viewRulers:true,viewGuides:true,viewSnap:true,viewGrid:false};
+const VERSION='3.6.16';const defaults={format:'image/jpeg',quality:.92,thumb:178,smartMargin:20,editorTool:"adjust",appearance:"dark",viewRulers:true,viewGuides:true,viewSnap:true,viewGrid:false};
 let prefs={...defaults},catalog={},collections={},images=[],rootHandle=null,active=null,filter='all',selected=new Set(),visible=[],urls=new Map(),folderName='';
 let modalSettings,modalEditor,modalBatch,modalDuplicates,toastTimer,saveTimer,libraryId='',dirty=false,saving=false,savePending=false,renderLimit=180;const thumbnailUrls=new Map();
 const imageCache=new Map(), MAX_CACHE=150;
