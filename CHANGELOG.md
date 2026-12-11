@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.6.11
+
+- Apply frames immediately as editable layers; update the existing frame when style, color, thickness or opacity changes.
+- Add aspect-aware resize presets and an aspect-ratio lock icon.
+- Add temporary H-key panning and a toolbar hand toggle; Escape exits pan without cancelling a crop or closing the editor. Remove duplicate plus/minus zoom symbols.
+
 ## 3.6.10
 
 - Fix floating Smart Crop controls after selecting another detected subject on the canvas or in the subject picker.

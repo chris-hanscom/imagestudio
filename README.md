@@ -1,12 +1,16 @@
 # Image Studio
 
-**Version 3.6.10**
+**Version 3.6.11**
 
 **Organize, edit, and process your images right in your browser.**
 
 Image Studio brings an image library, photo editor, and batch-processing tools together in one workspace. Browse your photos, make adjustments, organize collections, and export finished images without installing a photo-editing application or creating an account.
 
 **[Open Image Studio](https://chris-hanscom.github.io/imagestudio/)**
+
+## Editing convenience
+
+Frames apply immediately as editable layers. Select a frame style, adjust its color, thickness or opacity, or choose None to remove it. Resize includes aspect-preserving fit presets and a lock icon. Hold H or toggle the hand button to pan; Fit recenters the image.
 
 ## Auto Improve
 
