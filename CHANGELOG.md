@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.6.12
+
+- Draw Resize Fit into previews on a shared scale, accurately representing relative output dimensions for landscape, portrait and square images.
+
 ## 3.6.11
 
 - Apply frames immediately as editable layers; update the existing frame when style, color, thickness or opacity changes.
