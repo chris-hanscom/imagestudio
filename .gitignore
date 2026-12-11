@@ -7,3 +7,4 @@ Desktop.ini
 .env
 .env.*
 image-studio.json
+tests/regression-report.html

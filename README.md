@@ -1,5 +1,9 @@
 # Image Studio
 
+[![Regression tests](https://github.com/chris-hanscom/imagestudio/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/chris-hanscom/imagestudio/actions/workflows/regression.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Live app](https://img.shields.io/badge/Live%20app-Open%20Image%20Studio-blue.svg)](https://chris-hanscom.github.io/imagestudio/)
+
 **Version 3.6.17**
 
 **Organize, edit, and process your images right in your browser.**
@@ -193,6 +197,19 @@ Image Studio works with your selected images locally in your browser; it does no
 When opened directly from your computer, you can still edit images and download your results. Saving changes directly back into a folder depends on browser support and permissions and may require using the hosted version instead.
 
 Some interface icons and ZIP export rely on libraries loaded over the internet. If the ZIP library is unavailable, Image Studio can download up to 20 batch-selected images individually instead. Browser preferences and folder permissions may be separate between the downloaded and online versions.
+
+## Development and regression testing
+
+Image Studio includes automated regression tests for image correction, AI restoration selection and blending, crop workflows, action capture and resize previews. The runner also checks JavaScript syntax.
+
+- **Windows:** Double-click `Run-Regression-Tests.bat` to run the checks and open the HTML report.
+- **Any platform:** With Node.js installed, run `node tests/run-regression.cjs` from the repository root. No npm dependencies are required.
+- **Photographic quality:** Open `tests/photo-lab.html` to compare native correction results and export diagnostic measurements.
+- **Browser compatibility:** Open `tests/release-checklist.html` to record manual interaction and compatibility checks.
+
+GitHub Actions runs the regression workflow on pushes and pull requests, and supports manual execution. Results and downloadable HTML reports are available in the [Actions tab](https://github.com/chris-hanscom/imagestudio/actions/workflows/regression.yml). Automated checks do not replace live browser testing or actual AI model inference validation.
+
+See [Regression testing documentation](REGRESSION-TESTING.md) for the complete testing process and release checklist.
 
 ## License
 
