@@ -1,3 +1,7 @@
+## 3.6.17
+
+- Move Color & Tone Only explanatory text into a compact information control with hover help and click/tap disclosure. No correction algorithm changes.
+
 ## 3.6.16
 
 - Broaden AI restoration eligibility for moderate noise and softness; increase bounded restoration blending and report skipped, accepted or unavailable AI. Keep native fallback and existing size/alpha guards. Real model inference remains unverified.
