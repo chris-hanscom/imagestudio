@@ -10,7 +10,7 @@ function advancedSnapshot(){return {base:E.base,adjust:{...E.adjust},advanced:cl
 function advancedBegin(){if(E.base&&!pendingHistory)pendingHistory=advancedSnapshot()}
 function advancedPush(s=advancedSnapshot()){if(!s.base)return;E.history.push(s);if(E.history.length>32)E.history.shift();E.future=[];pendingHistory=null}
 function advancedFinish(){if(pendingHistory){advancedPush(pendingHistory);smartCache=null;advancedCache=null;scheduleEditorRender()}}
-function advancedRestore(s){invalidateSmartCrop();E.base=s.base;E.adjust={...s.adjust};advanced=cloneJSON(s.advanced);if(advanced.perspectiveUnaligned){precisionCompare=false;$('editorCompare').setAttribute('aria-pressed','false')}E.frame=s.frame;preview=null;maskDraft=null;editingMask35=-1;pendingHistory=null;advancedCache=null;syncSlider();setResizeValues();refreshAdvanced();renderEditor()}
+function advancedRestore(s){invalidateSmartCrop();E.base=s.base;E.adjust={...s.adjust};advanced=cloneJSON(s.advanced);if(advanced.perspectiveUnaligned){precisionCompare=false;$('editorCompare').setAttribute('aria-pressed','false')}E.frame=s.frame;preview=null;maskDraft=null;editingMask35=-1;pendingHistory=null;advancedCache=null;syncSlider();setResizeValues();refreshAdvanced();renderEditor();if(tool==='crop')resumeCrop369()}
 undo=function(){advancedFinish();if(E.history.length){E.future.push(advancedSnapshot());advancedRestore(E.history.pop())}};
 redo=function(){if(E.future.length){E.history.push(advancedSnapshot());advancedRestore(E.future.pop())}};
 pushHistory=function(){advancedFinish();advancedPush()};

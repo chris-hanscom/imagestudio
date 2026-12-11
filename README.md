@@ -1,6 +1,6 @@
 # Image Studio
 
-**Version 3.6.5**
+**Version 3.6.10**
 
 **Organize, edit, and process your images right in your browser.**
 
@@ -125,7 +125,7 @@ To choose a different subject, click its outline or image area, use the previous
 - **Adjust the crop:** Drag any of the eight grips to resize the selected box, or drag inside to move it. Manual fixed aspect ratios remain locked. **Reset crop box** restores the detected suggestion. Selecting a new subject or changing the margin restores automatic framing. Manual crops also have grips.
 - **Margin (px):** Adds space around the subject in original image pixels. The default is 20 px; adjust it to see the crop preview change immediately.
 - **Manual aspect ratio:** Choose Free crop, Square (1:1), Landscape (16:9), Photo (4:3), Portrait (4:5), or Vertical (9:16). Smart uses free subject bounds; the manual aspect ratio selector is hidden while Smart is active.
-- **Select crop:** Start a manual crop at any time. Drag on the image, adjust the grips and click the same **Apply crop** button. Use **Cancel** to exit without cropping.
+- **Select crop:** Start a manual crop at any time. Drag on the image, adjust the grips and click the same **Apply crop** button. Use the floating **Cancel** control or Escape to clear the selection. Enter applies a valid selection.
 - **Undo:** Restore the previous image if the crop is not what you wanted.
 
 Smart Crop uses native JavaScript image analysis with no AI model, external detection library, or internet connection required for detection. It analyzes a small preview and crops the full-resolution image. The detector combines background connectivity, color contrast, texture analysis and multi-scale region grouping, regional contrast and consensus-based boundary expansion to prioritize complete foreground subjects over isolated details. It uses a small preview (up to 384 pixels on the longest side), preserves the full-resolution image for cropping, and suppresses weak or overlapping suggestions. Busy backgrounds, low contrast, or overlapping subjects may produce imperfect suggestions; use Select crop when needed.
@@ -195,3 +195,10 @@ Some interface icons and ZIP export rely on libraries loaded over the internet. 
 Image Studio is open source under the [MIT License](LICENSE).
 
 Copyright © 2026 Chris Hanscom (Veign).
+
+### Saving to the source folder
+Use Browse a folder and grant read/write access. Reopen last and Save to folder request write access when necessary. Individual file imports cannot access their source directory; editor export falls back to Download if folder access is unavailable.
+
+### Save and crop shortcuts
+
+Use the arrow beside **Save to folder** to explicitly overwrite the original JPEG, PNG or WebP in its original format. Confirmation and folder write access are required. The primary button still saves a separate copy. A floating Apply crop / Cancel control appears near manual and Smart Crop selections; there are no duplicate sidebar buttons. Crop opens in Free crop initially and remembers the last manual ratio or Smart mode during the session. Undo and Redo restore the crop tool to that mode. Applying or cancelling clears the selection without leaving Crop.

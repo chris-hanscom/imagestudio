@@ -2,7 +2,7 @@
 // Welcome and library navigation. All files remain local.
 const app354=document.querySelector('.app'), welcome354=$('welcome354');
 let home354=true, rangeAnchor354=null, directImage354=null;
-function showHome354(on){home354=on;app354.classList.toggle('welcome-mode',on);welcome354.classList.toggle('hidden',!on);if(on)renderRecent354()}
+function showHome354(on){home354=on;app354.classList.toggle('welcome-mode',on);welcome354.classList.toggle('hidden',!on);$('closeFolder3610').classList.toggle('hidden',on);if(on)renderRecent354()}
 function readRecent354(){try{return JSON.parse(safeGet(STORAGE+':recentFolders354')||'[]')}catch{return []}}
 function recordFolder354(){if(!folderName||['Imported files','Imported folder'].includes(folderName))return;const a=readRecent354().filter(n=>n!==folderName);safeSet(STORAGE+':recentFolders354',JSON.stringify([folderName,...a].slice(0,5)));renderRecent354()}
 function renderRecent354(){const last=safeGet(STORAGE+':last'), a=readRecent354();if(last&&!a.includes(last)&&!last.startsWith('Imported'))a.unshift(last);$('recent354').classList.toggle('hidden',!a.length);$('recentList354').replaceChildren(...a.slice(0,5).map(n=>{const b=document.createElement('button');b.className='recent-folder354';b.textContent='▱  '+n;b.title='Reopen or reselect '+n;b.onclick=async()=>{try{const h=await lastFolderHandle();if(h?.name===n){await reopenLastFolder();return}}catch{}toast('Select '+n+' to restore its library.');openFolder()};return b}))}
@@ -33,3 +33,19 @@ context354.onclick=e=>{const action=e.target.closest('[data-context354]')?.datas
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#context354'))context354.classList.add('hidden')});document.addEventListener('keydown',e=>{if(e.key==='Escape')context354.classList.add('hidden')});
 // Resize library sidebars by dragging their inner edges.
 for(const [selector,prop,side] of [['.sidebar','--sidebar',1],['.inspector','--right',-1]]){const panel=document.querySelector(selector);const grip=document.createElement('div');grip.className='library-resize354 '+(side===1?'edge-right354':'edge-left354');grip.title='Drag to resize sidebar';document.querySelector('.workspace').append(grip);grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();const x=e.clientX,w=panel.getBoundingClientRect().width;grip.setPointerCapture(e.pointerId);grip.onpointermove=ev=>{const v=Math.max(170,Math.min(420,w+side*(ev.clientX-x)));app354.style.setProperty(prop,v+'px')};grip.onpointerup=grip.onpointercancel=()=>{grip.onpointermove=null}})}
+
+// Close the current library without deleting files or catalog data.
+let closingFolder3610=false,loadingFolder3610=0;
+const originalLoadFolder3610=loadFolderHandle;
+loadFolderHandle=async function(...args){loadingFolder3610++;$('closeFolder3610').disabled=true;try{return await originalLoadFolder3610(...args)}finally{loadingFolder3610--;$('closeFolder3610').disabled=!!loadingFolder3610}};
+$('closeFolder3610').onclick=async()=>{
+ if(closingFolder3610||loadingFolder3610||modalActive354())return;
+ closingFolder3610=true;const btn=$('closeFolder3610');btn.disabled=true;
+ try{
+  clearTimeout(saveTimer);
+  while(saving)await new Promise(resolve=>setTimeout(resolve,25));
+  clearTimeout(saveTimer);savePending=false;await persist();clearTimeout(saveTimer);
+  releaseUrls();images=[];visible=[];active=null;selected.clear();rootHandle=null;folderName='';libraryId='';catalog={};collections={};filter='all';renderLimit=180;dirty=false;rangeAnchor354=null;contextImage354=null;folderExpanded354.clear();
+  $('search').value='';$('currentFolder').classList.add('hidden');$('context354').classList.add('hidden');$('inspectImg').removeAttribute('src');renderNav();renderGallery();renderInspector();showHome354(true);
+ }catch(e){toast('Could not close folder: '+e.message)}finally{closingFolder3610=false;btn.disabled=false}
+};

@@ -1,5 +1,35 @@
 # Changelog
 
+## 3.6.10
+
+- Fix floating Smart Crop controls after selecting another detected subject on the canvas or in the subject picker.
+- Add a Close folder button at the far right of the library header; save catalog changes and return to the welcome screen.
+
+## 3.6.9
+
+- Keep Crop ready after Undo and Redo, remembering the last selected manual ratio or Smart mode during the session.
+- Keep manual crop ready after applying or cancelling, and allow Smart to detect again.
+- Remove duplicate sidebar Apply/Cancel buttons; use the floating toolbar and Enter/Escape shortcuts.
+- Keep floating controls reachable when the selection is outside the viewport; allow comparison when no crop selection is active.
+
+## 3.6.8
+
+- Added a split Save to folder button with confirmed overwrite of original JPEG, PNG and WebP files in their original format.
+- Refresh library file information after overwrite and guard against externally modified files.
+- Added floating Apply crop / Cancel controls beside manual and Smart Crop selections, with viewport-aware placement.
+
+## 3.6.7
+
+- Added descriptive Download and Save to folder tooltips.
+- Request read/write permission when reopening a folder and before editor folder export.
+- Explain unavailable source folder access and fall back to Download when permission is denied.
+- Show actual folder write-access status after scanning.
+
+## 3.6.6
+
+- Opening Crop automatically activates Select crop with Free crop selected. Smart Crop and fixed aspect ratios remain available.
+- Clicking Crop again after applying or cancelling a crop reactivates free selection.
+
 ## 3.6.5
 
 - Moved action naming into the builder header with inline pencil editing.
