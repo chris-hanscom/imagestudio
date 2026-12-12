@@ -10,7 +10,7 @@ Image Studio is an open-source image library, photo editor and batch-processing 
 
 Images are processed locally in your browser. Open a single photograph for a quick edit or manage an entire folder of images.
 
-**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.6.18**
+**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.6.20**
 
 ## Screenshots
 

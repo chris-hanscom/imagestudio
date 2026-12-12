@@ -1,3 +1,15 @@
+## 3.6.20
+
+- Rework Album corners so the corner mounts sit flush into the image corners without the thin outer gap.
+- Remove the Photo tape frame style.
+- Redo the Vignette frame rendering with a smoother, more natural falloff and clearer thickness response.
+
+## 3.6.19
+
+- Fix Vignette frame thickness so it visibly changes the effect width instead of appearing static.
+- Add two old-photo presentation frames: Album corners and Photo tape.
+- Keep the new frame styles live and editable through the existing frame controls, previews, Actions and projects.
+
 ## 3.6.18
 
 - Move live frame settings above the style gallery, with horizontal and vertical filmstrip options.
