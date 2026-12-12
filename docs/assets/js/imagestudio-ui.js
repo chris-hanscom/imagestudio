@@ -17,7 +17,7 @@ $('addTag').onclick=addTag;$('newTag').onkeydown=e=>{if(e.key==='Enter')addTag()
 $('openEditor').onclick=()=>active&&startEditor(active);$('downloadOriginal').onclick=()=>active&&downloadBlob(active.file,active.name);
 let viewerIndex=0,zoom=1,panX=0,panY=0;
 function showViewer(im){if(!im)return;viewerIndex=Math.max(0,visible.indexOf(im));$('viewer').classList.add('show');updateViewer()}
-function updateViewer(){const im=visible[viewerIndex];if(!im){closeViewer();return}zoom=1;panX=panY=0;$('viewerImage').src=imageUrl(im);$('viewerName').textContent=im.name;$('viewerFoot').textContent=(viewerIndex+1)+' / '+visible.length+' · '+im.path;updateZoom()}
+function updateViewer(){const im=visible[viewerIndex];if(!im){closeViewer();return}zoom=1;panX=panY=0;preview370(im,$('viewerImage'));$('viewerName').textContent=im.name;$('viewerFoot').textContent=(viewerIndex+1)+' / '+visible.length+' · '+im.path;updateZoom()}
 function updateZoom(){$('viewerImage').style.transform=`translate(${panX}px,${panY}px) scale(${zoom})`;$('viewerZoomLabel').textContent=Math.round(zoom*100)+'%'}
 function closeViewer(){$('viewer').classList.remove('show')}
 $('viewerButton').onclick=()=>showViewer(active);$('viewerClose').onclick=closeViewer;$('viewerPrev').onclick=()=>{viewerIndex=(viewerIndex-1+visible.length)%visible.length;updateViewer()};$('viewerNext').onclick=()=>{viewerIndex=(viewerIndex+1)%visible.length;updateViewer()};$('zoomIn').onclick=()=>{zoom=Math.min(8,zoom*1.3);updateZoom()};$('zoomOut').onclick=()=>{zoom=Math.max(.2,zoom/1.3);updateZoom()};$('zoomReset').onclick=()=>{zoom=1;panX=panY=0;updateZoom()};$('viewerEdit').onclick=()=>{const im=visible[viewerIndex];closeViewer();selectImage(im);startEditor(im)};

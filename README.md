@@ -10,7 +10,7 @@ Image Studio is an open-source image library, photo editor and batch-processing 
 
 Images are processed locally in your browser. Open a single photograph for a quick edit or manage an entire folder of images.
 
-**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.6.20**
+**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.7.0**
 
 ## Screenshots
 
@@ -40,6 +40,10 @@ Browse folders, organize collections, inspect image information and select image
 | Projects and layers | Editable overlays, automatic adjustment layer, portable projects, Undo, Redo and before/after comparison |
 | Export | JPEG, PNG and WebP, target file size in Actions, folder saving and batch ZIP export |
 | Workspace | Dark, light and system themes, zoom, pan, rulers, guides and snapping |
+
+## Extended image imports (experimental)
+
+HEIC/HEIF, TIFF and camera RAW (CR2, CR3, NEF, NRW, ARW, RAF, ORF, RW2, PEF, DNG) imports use native browser decoding where available, otherwise optional pinned CDN decoders: [heic-to](https://github.com/hoppergee/heic-to), [UTIF](https://github.com/photopea/UTIF.js) with pako, and [FlashRaw](https://github.com/ybouane/flashraw). The first use requires internet access; ordinary image formats do not load these decoders. Decoding is local, serialized to limit concurrent memory use, and results are rendered into the existing 8-bit editor. TIFF uses the first full image page; RAW camera/codec compatibility varies. No RAW or HEIC export, full sensor development controls, HDR or complete source metadata preservation. Editable projects store a rendered source for extended formats rather than the original container. Original files are preserved. File limit 150 MB; decoded output limit 60 MP and 16000 pixels per side (checked after decoding where dimensions are not available beforehand). Actual decoder downloads and sample-file decoding require browser validation.
 
 ## Getting started
 

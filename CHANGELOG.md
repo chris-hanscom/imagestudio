@@ -1,3 +1,9 @@
+## 3.7.0
+
+- Add experimental on-demand HEIC/HEIF, TIFF and camera RAW imports with shared editor, gallery and batch decoding.
+- Preserve native format fast path and original source files.
+- Store rendered source in editable projects for extended imports.
+
 ## 3.6.20
 
 - Rework Album corners so the corner mounts sit flush into the image corners without the thin outer gap.
