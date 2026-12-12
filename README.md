@@ -4,226 +4,260 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Live app](https://img.shields.io/badge/Live%20app-Open%20Image%20Studio-blue.svg)](https://chris-hanscom.github.io/imagestudio/)
 
-**Version 3.6.17**
+**Organize, edit and process images directly in your browser.**
 
-**Organize, edit, and process your images right in your browser.**
+Image Studio is an open-source image library, photo editor and batch-processing application. It combines automatic photographic correction, manual editing, image organization and reusable workflows in a single workspace. No account, subscription, software installation or application server is required.
 
-Image Studio brings an image library, photo editor, and batch-processing tools together in one workspace. Browse your photos, make adjustments, organize collections, and export finished images without installing a photo-editing application or creating an account.
+Images are processed locally in your browser. Open a single photograph for a quick edit or manage an entire folder of images.
 
-**[Open Image Studio](https://chris-hanscom.github.io/imagestudio/)**
+**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.6.17**
 
-## Editing convenience
-
-Frames apply immediately as editable layers. Select a frame style, adjust its color, thickness or opacity, or choose None to remove it. Resize includes aspect-preserving fit presets and a lock icon. Hold H or toggle the hand button to pan; Fit recenters the image.
-
-## Auto Improve
-
-In the editor, open **Adjust** and click **Auto Improve**. Image Studio analyzes the photograph, then applies conservative, image-specific color, tonal and detail corrections. Check **Color & Tone Only** for conventional color balance, tonal range, midtone gamma and conservative saturation recovery, without noise reduction, sharpening or AI restoration. The information icon beside Color & Tone Only provides contextual help on hover or click. Processing status appears while the operation runs. Adjust **Strength** afterward, use the existing top-toolbar **Compare**, or Undo the operation. The original is preserved; corrections are stored with editable projects and retained through basic geometry operations; other raster operations can bake them into the working image. Color correction uses likely neutral patches and luminance-based tonal correction rather than assuming the entire scene should be gray. It may intentionally leave some photographs unchanged. For suitable opaque images up to 1.5 megapixels, Auto Improve can request pretrained MAXIM denoising or deblurring via TensorFlow.js and UpscalerJS. The first use requires internet access for the runtime and model weights; model loading or inference may take considerable time. If a model fails or its output exceeds conservative quality bounds, native corrections remain available. No image is uploaded. AI eligibility includes moderate noise and softness, and the result summary identifies accepted, skipped, rejected or unavailable restoration. AI results use a stronger but bounded luminance-only blend, included in Strength and saved with editable projects. Color & Tone Only never loads AI. This does not reconstruct missing details, repair scratches or colorize.
-
-**Levels:** Drag the black, gray and white triangular handles below the current photo histogram or enter values directly. Double-click a handle or use the reset icon to restore defaults. The histogram shows the corrected photo, including manual Levels, before editable overlays. A faint input trace is shown when manual Levels are active, using the same scale as the output histogram. Manual Levels are independent of Auto Improve; moving their handles adds a further correction. Changes are undoable.
-
-Optional model references: [MAXIM denoising](https://upscalerjs.com/models/available/denoising/maxim-denoising/), [MAXIM deblurring](https://upscalerjs.com/models/available/deblurring/maxim-deblurring/), [TensorFlow.js](https://www.tensorflow.org/js). Third-party scripts execute in the page; review their trust before working with sensitive images. The optional model path requires real-device validation.
-
-## Getting started
-
-There are two easy ways to use Image Studio:
-
-**Use it online**
-
-Open **[Image Studio](https://chris-hanscom.github.io/imagestudio/)** in your browser and select the images or folder you want to work with.
-
-**Run it from your computer**
-
-1. Download this repository as a ZIP file using **Code → Download ZIP** on GitHub.
-2. Extract the ZIP file to a folder on your computer.
-3. Open the `docs` folder and double-click `index.html`.
-
-Image Studio opens in your default web browser. Keep the `assets` folder alongside `index.html`. No Python, installation, or local server is required.
-
-## Start editing or browsing
-
-Choose **Edit an image** to open a photo directly in the editor, or drop a single image onto that card. Dropping multiple images opens the gallery. You can also paste an image with Ctrl+V (Cmd+V on Mac), or use **Paste image** if your browser supports clipboard access.
-
-Choose **Browse a folder** to open a library. The welcome screen also offers recent folders, project opening and library JSON loading. Recent folders may require reselecting the folder to grant access again. Use the home icon to return to the welcome screen without closing your library.
-
-The library supports grid and list views, expandable subfolders, breadcrumb paths, Shift-click range selection, resizable and collapsible sidebars, thumbnail sizing and right-click image actions. When editing from a gallery, use the previous and next controls beside the filename to move between images.
-
-## What you can do
-
-- **Browse and organize:** Open image folders or individual photos, then search, sort, rate, favorite, and tag your images.
-- **View image details:** Check dimensions, file information, and supported JPEG camera and date metadata.
-- **Find duplicates:** Identify duplicate images and preview files before taking action.
-- **Edit photos:** Smart Crop, manual crop, resize, perspective correction, color and tone adjustments, one-click looks, retouching, local masks and transparency tools.
-- **Create visual content:** Add editable titles, captions, arrows, callouts, shapes, freehand strokes, frames and watermarks.
-- **Save editable projects:** Continue editing from a portable `.istudio` project, and reuse Actions for batch work.
-- **Work with confidence:** Undo and redo changes, and compare your edits with the original image.
-- **Process multiple images:** Select photos for batch work and export results together as a ZIP file.
-- **Keep your organization:** Save and restore your image catalog and preferences.
-
-## A look inside
-
-### Image library
-
-Browse a collection, select photos for batch processing, and view image information alongside your gallery.
-
-![Image Studio gallery showing a trail photo collection and the image details panel](screenshots/gallery.webp)
+## Screenshots
 
 ### Photo editor
 
-Make adjustments, preview your results, and export your finished photos.
+Adjust photographs, work with editable layers, compare results and export finished images.
 
-![Image Studio editor showing a trail photo with crop, transform, and color adjustment controls](screenshots/image-edit.webp)
+![Image Studio photo editing workspace](screenshots/image-edit.webp)
 
-## Photo editing workspace
+### Image library
 
-Choose a tool from the left toolbar; its controls appear on the right. Icons have readable labels underneath and the toolbar scrolls when needed. Click the active tool again or use the settings-panel toggle to expand the canvas. The top toolbar contains Undo, Redo, Compare, Reset and View. The Close editor (×) button stays at the far right, even in narrow windows. If you have unsaved edits or a pending preview, closing prompts for confirmation. The bottom toolbar provides zoom, Fit, 100%, output format and export controls.
+Browse folders, organize collections, inspect image information and select images for batch processing.
 
-- **Select:** Click an existing object to edit, move or resize it. Press Delete to remove it; double-click text to edit directly.
-- **Adjust:** RGB histogram, automatic enhancement, light and color sliders, sharpening, clarity, noise reduction, vignette, channel tone curves and HSL color mixer. Double-click a slider label to reset that adjustment.
-- **Crop:** Manual and Smart Crop with adjustable handles.
-- **Transform:** Rotate, flip, straighten, or select four corners to correct perspective.
-- **Resize:** Custom dimensions, aspect ratio lock and long-edge presets.
-- **Looks:** 34 thumbnail choices, including Original, four adaptive automatic enhancements, portrait, landscape, film and monochrome styles. Click a look once to apply; adjust intensity or fine-tune in Adjust. Click Clear look to reset the global sliders.
-- **Frames:** Preview and add decorative borders, including Polaroid, as editable layers.
-- **Text:** Click on the image and type. Enter finishes editing, Shift+Enter inserts a line break, and Escape cancels. Choose a text style, size, color or opacity in the right panel.
-- **Watermark:** Add text or an imported image, then adjust its position, size and opacity.
-- **Elements:** Add arrows, lines, rectangles, ellipses, callouts, leader lines, numbered markers or highlights.
-- **Draw:** Paint freehand strokes as separate editable layers.
-- **Privacy:** Paint blur or pixelation over sensitive details. Undo removes the last stroke.
-- **Layers:** Select, reorder, hide, lock, duplicate, edit or delete overlays. Drag them on the image; selected resizable overlays have eight handles. The background photograph is separate.
-The folder menu at the far left of the editor header opens or saves projects. Layers are pinned to the bottom of the right sidebar. Expand or collapse the dock as needed; its compact list shows up to four rows and scrolls independently. Select a layer to edit its properties above.
+![Image Studio image library and gallery](screenshots/gallery.webp)
 
-Scroll the mouse wheel over the image to zoom around the cursor. Use the zoom controls or drag the image to pan when zoomed in. Click **Compare** to show a draggable divider directly on the image. The original is aligned to affine geometry changes such as crop, resize, rotate, flip and straighten. Comparison is temporarily unavailable during active crop selection or after perspective correction, which changes the geometry nonlinearly. Undo a perspective correction to restore aligned comparison.
+## Key features
 
-Global adjustments and editable overlays retain their settings while switching tools. Adjustment history stores parameters and canvas references rather than copying the entire photograph for each slider change. Geometry and retouching operations still create raster checkpoints and bake the current global photo adjustments; perspective correction also flattens overlays after confirmation. The original file remains unchanged. Pending previews such as an unapplied crop should be applied or cancelled before exporting. Large images use smaller interactive adjustment previews; exports process the full working resolution.
+| Feature | Capabilities |
+| --- | --- |
+| Image library | Folder browsing, search, sorting, tags, ratings, favorites, collections, notes and duplicate detection |
+| Auto Improve | Adaptive color and tonal correction, optional AI-assisted denoising and deblurring |
+| Photo adjustments | Interactive RGB histogram and Levels, tone curves, HSL, exposure, color, clarity and detail controls |
+| Crop and transform | Smart Crop, free and fixed-ratio crop, resize presets, rotation, flip, straighten and perspective correction |
+| Creative tools | Editable text, frames, watermarks, shapes, callouts, annotations and freehand drawing |
+| Actions | Reusable, multi-step editing and export workflows for individual images or batches |
+| Image metadata | Editable descriptive metadata, supported EXIF fields, optional AI-generated captions and keywords |
+| Projects and layers | Editable overlays, automatic adjustment layer, portable projects, Undo, Redo and before/after comparison |
+| Export | JPEG, PNG and WebP, target file size in Actions, folder saving and batch ZIP export |
+| Workspace | Dark, light and system themes, zoom, pan, rulers, guides and snapping |
 
-### Looks and local editing
+## Getting started
 
-Open **Looks**, choose a category and click a thumbnail. Auto enhance, Auto exposure, Auto contrast and Auto white balance analyze the current working photograph before setting adjustment values. Other looks provide preset adjustment combinations. Use the intensity control to soften the effect. The Adjust panel keeps the values available for further changes.
+### Use online
 
-In **Adjust**, expand Tone curve to choose an RGB or individual color channel. Click to add a point, drag to move it, and double-click an interior point to remove it. The HSL mixer adjusts hue, saturation and luminance in overlapping color ranges.
+Open [Image Studio](https://chris-hanscom.github.io/imagestudio/) in your browser. A recent desktop version of Chrome or Edge is recommended for direct folder access and saving.
 
-In **Privacy**, choose Blur or Pixelate, set the brush diameter, and paint over the area to obscure. These operations modify the working raster without changing the original file. For sensitive information, verify the exported result; opaque covering is safer than light blur.
+### Run locally
 
-### Editable projects and Actions
+1. Select **Code → Download ZIP** on GitHub.
+2. Extract the repository to a folder on your computer.
+3. Open `docs/index.html` in your browser.
 
-Choose **Project → Save project** to download an `.istudio` file containing the original image, current working raster, editable global adjustments, layers and guides. Open it again from **Project → Open project** or **Open editing project** under the library's Quick actions. Projects are portable but can be large. They are separate from the library catalog JSON, and do not include the undo/redo history.
+Keep the `docs/assets` folder alongside `index.html`. No build step, local server, Python or Node.js installation is needed to use the application. Optional AI models and some third-party libraries require internet access.
 
-Choose **Actions** in the editor or library. Create a named workflow by adding and reordering steps. Use **Create action from current edits** at the top of the editor Actions dialog to capture reusable manual adjustments, curves, HSL, Auto Improve, Levels, visible overlays and frames. Auto Improve runs adaptively on each target image. Previously baked raster edits (including crop, resize and retouch) are not captured; add their operations separately. Add **Current Color Adjustments** in the editor to automatically snapshot the open image’s adjustment values, curves, HSL and Levels. The captured values are shown in readable form and reused unchanged; to replace the snapshot, remove and re-add the step. Existing captured steps can run from the library, but new snapshots require an open image. Run, Duplicate and Delete use icon buttons with hover tooltips; custom actions retain Edit. Expand any saved action to inspect its ordered operations and settings before running it. Delete custom or built-in actions; restore hidden built-ins from the Actions dialog. Resize, Auto Improve, Smart Crop, frames, watermarks, metadata and export are separate operations. Use Output settings for format, quality, naming and optional target size; Export must be last. Library Actions operate on selected images, export a ZIP by default, and preserve originals. The action editor supports JSON import/export and built-in actions can be duplicated. Actions are stored in preferences and library backups. Old recipes are not migrated. Actions flatten the current editor image and overlays into a single raster, with pixel Undo available; exported files and metadata changes are not undone. Action recording is not included.
+### Choose a workspace
 
-### Image information
+- **Edit an image:** Open or drop a single image directly into the editor. Paste from the clipboard with Ctrl+V (Cmd+V on Mac), where supported.
+- **Browse a folder:** Open a library of images, including subfolders. Dropping multiple images opens the gallery.
+- **Reopen last:** Return to a recent folder, granting access again if necessary.
+- **Open editing project / Load library JSON:** Resume an editable project or restore catalog information.
 
-Click the information icon beside the editor filename to edit title, description, keywords, alt text, author, copyright, credit and supported EXIF camera fields. JPEG, PNG and WebP exports embed XMP and a sanitized EXIF subset; GPS and unsupported tags are intentionally omitted, and Strip all metadata removes descriptive metadata too. Existing IPTC-IIM and maker notes are not read or preserved. Original files are unchanged. AI generation uses the optional quantized Xenova ViT-GPT2 model through Transformers.js; the first use downloads model files, and image inference is local. Titles and keywords are derived from the generated caption; review suggestions for accuracy. The model requires internet for initial setup and inference has not been validated in this build environment.
+Use the Close folder (×) control at the far right of the library header to return to the welcome screen.
 
-### Rulers and guides
+## Photo editing
 
-Pixel rulers along the top and left of the workspace follow zoom and pan. They show the current image coordinates, cursor position and crop selection extents. Drag from the top ruler to create a horizontal guide, or from the left ruler to create a vertical guide. Drag an existing guide to reposition it; drag it outside the workspace to remove it, or focus it and press Delete. Crop edges, crop moves, text and watermarks can snap to guides, image edges and the center. Fixed-ratio crops retain their aspect ratio.
+Select a tool from the left toolbar and adjust its settings on the right. The central canvas displays your image, with global editing controls above and zoom and export controls below.
 
-Use **View** to show or hide rulers, guides or a rule-of-thirds grid, enable snapping, clear guides, fit the image or switch to actual size. View preferences are saved with your library settings; guides themselves are temporary unless saved in an editable project. Rulers, guides, grid and comparison overlays are never exported.
+### Auto Improve
 
-## Smart Crop
+Open **Adjust → Auto Improve** to analyze and correct a photograph with one click. The engine evaluates color balance, tonal distribution and photographic detail, choosing image-specific corrections rather than applying a fixed preset.
 
-Automatically find visually prominent subjects in a photo and crop around the subject you want, with as little as two clicks after opening the editor.
+| Mode | Processing |
+| --- | --- |
+| Auto Improve | Conventional color and tonal corrections, adaptive noise reduction, sharpening and optional AI restoration when appropriate |
+| Color & Tone Only | Color balance, tonal range, midtone gamma and restrained saturation recovery, without sharpening, noise reduction or AI restoration |
 
-1. Click **Smart** under **Crop**. Image Studio analyzes the photo and automatically selects the top suggested subject.
-2. Click **Apply crop** to crop the image.
+The native engine uses neutral-patch and regional analysis, adaptive tonal curves, tone-dependent color correction, candidate evaluation and clipping protection. It can leave an image unchanged when corrections are not justified. The engine works with rendered sRGB images rather than camera RAW calibration; difficult lighting and intentional color casts may require manual adjustment.
 
-To choose a different subject, click its outline or image area, use the previous/next buttons, or select it from the subject dropdown. When several subjects are found, choose **All subjects** to crop around them together.
+Processing status and a correction summary indicate what happened. Adjust **Strength** to control the result, use **Compare** to inspect the original, or Undo the operation. The information icon beside Color & Tone Only explains the restricted mode.
 
-- **Adjust the crop:** Drag any of the eight grips to resize the selected box, or drag inside to move it. Manual fixed aspect ratios remain locked. **Reset crop box** restores the detected suggestion. Selecting a new subject or changing the margin restores automatic framing. Manual crops also have grips.
-- **Margin (px):** Adds space around the subject in original image pixels. The default is 20 px; adjust it to see the crop preview change immediately.
-- **Manual aspect ratio:** Choose Free crop, Square (1:1), Landscape (16:9), Photo (4:3), Portrait (4:5), or Vertical (9:16). Smart uses free subject bounds; the manual aspect ratio selector is hidden while Smart is active.
-- **Select crop:** Start a manual crop at any time. Drag on the image, adjust the grips and click the same **Apply crop** button. Use the floating **Cancel** control or Escape to clear the selection. Enter applies a valid selection.
-- **Undo:** Restore the previous image if the crop is not what you wanted.
+#### Automatic adjustment layer
 
-Smart Crop uses native JavaScript image analysis with no AI model, external detection library, or internet connection required for detection. It analyzes a small preview and crops the full-resolution image. The detector combines background connectivity, color contrast, texture analysis and multi-scale region grouping, regional contrast and consensus-based boundary expansion to prioritize complete foreground subjects over isolated details. It uses a small preview (up to 384 pixels on the longest side), preserves the full-resolution image for cropping, and suppresses weak or overlapping suggestions. Busy backgrounds, low contrast, or overlapping subjects may produce imperfect suggestions; use Select crop when needed.
+Auto Improve evaluates the working base photograph before manual adjustments and overlays. Its result appears as an independent layer that can be hidden, deleted or selected to adjust strength. Running Auto Improve again replaces the previous automatic correction instead of stacking it.
 
-The editor screenshot shows the earlier v3 interface; select **Crop** in the left toolbar to access Smart Crop.
+Automatic black point, midtone and white point settings are calculated internally. Manual adjustments remain independent. Editable projects retain the automatic correction and accepted AI raster. Crop, resize, rotate and flip preserve these settings when an automatic correction exists and no legacy masks are present. Retouching, perspective correction and other raster commits can bake adjustments; Undo restores the previous state.
 
-## Managing your image library
+#### Optional AI restoration
 
-### Opening folders and images
+For suitable opaque images up to 1.5 megapixels, full Auto Improve can request pretrained MAXIM denoising or deblurring through TensorFlow.js and UpscalerJS. AI results are blended conservatively with the photograph, and the summary identifies whether restoration was accepted, skipped, rejected or unavailable. Native corrections remain available if a model fails or its result exceeds quality bounds.
 
-- **Open folder:** Choose your main image folder, including its subfolders. Opening a different main folder switches libraries.
-- **Add folder files:** Bring images from another folder into your current library without moving the original files.
-- **Add loose images:** Select individual images, or drag and drop image files into Image Studio.
-- **Reopen last:** Return to your previous folder when supported by your browser. This button may display the folder name instead.
+The first use requires internet access to download the runtime and model weights. Inference runs locally and can take considerable time. This feature does not reconstruct missing details, repair scratches or colorize images. Actual model inference requires real-device validation.
 
-Use **Favorites**, ratings, **Tags**, and **Notes** to organize your images. Create collections using the plus button next to **Collections**, then select an image and click **Add to collection**.
+Model references: [MAXIM denoising](https://upscalerjs.com/models/available/denoising/maxim-denoising/) · [MAXIM deblurring](https://upscalerjs.com/models/available/deblurring/maxim-deblurring/) · [TensorFlow.js](https://www.tensorflow.org/js).
 
-### Saving your library
+### Manual color and tonal adjustments
 
-Image Studio remembers your tags, notes, favorites, ratings, collections, and preferences in a catalog file named `image-studio.json`.
+The Adjust panel provides light and color sliders, sharpening, clarity, noise reduction, vignette, Levels, tone curves and an HSL mixer. Double-click a slider label to reset its value.
 
-With folder write permission, Image Studio automatically saves this file in your main image folder. Otherwise, it caches your changes in the browser when possible.
+- **Levels:** Drag the black, gray and white triangular handles beneath the histogram or enter numeric values. Double-click a handle or use Reset to restore defaults. The histogram represents the corrected photograph before overlays, with a faint input reference when manual Levels are active. Manual Levels add a further correction to Auto Improve.
+- **Tone curves:** Choose RGB or an individual color channel, add and move points, or double-click an interior point to remove it.
+- **HSL:** Adjust hue, saturation and luminance in overlapping color ranges.
+- **Looks:** Choose from 34 thumbnails, including Original, adaptive auto enhancement, exposure, contrast and white balance, and portrait, landscape, film and monochrome styles. Adjust intensity or fine-tune in Adjust. Clear look resets global sliders.
 
-To save manually, click **Save library JSON** under **Quick actions** in the left sidebar. Image Studio saves the file directly in your main folder when permitted, or downloads it for you to keep.
+### Crop, resize and transform
 
-### Loading your library
+**Manual crop** opens in Free crop initially and remembers the last selected mode or aspect ratio during the session. Choose Free crop, Square (1:1), Landscape (16:9), Photo (4:3), Portrait (4:5) or Vertical (9:16). Draw a selection, move it or resize it with eight handles. Floating Apply crop and Cancel controls appear beside the selection. Enter applies; Escape cancels. Applying, cancelling, Undo and Redo keep the crop tool ready.
 
-1. Click **Open folder** and select your original image folder, or use **Reopen last** when available.
-2. If `image-studio.json` is already in the root of that folder, Image Studio loads it automatically when accessible.
-3. If you saved the catalog elsewhere, click **Load library JSON** under **Quick actions** and select your saved JSON file.
+**Smart Crop** detects visually prominent subjects using native JavaScript image analysis. Select Smart under Crop, choose a suggested subject and apply the crop. Click a subject, use previous/next controls or select it from the dropdown; choose All subjects to frame multiple subjects together. Adjust the margin (20 px by default), move or resize the box, or reset it to the suggested bounds. Smart uses free subject bounds rather than a fixed manual ratio.
 
-Keep your original image filenames and relative folder paths intact so the saved catalog information can match your images. Loading a catalog replaces the current catalog and collections; it does not import the images themselves.
+Smart Crop combines background connectivity, color and texture contrast, multi-scale region grouping and boundary expansion on a preview up to 384 pixels along its longest side. Cropping uses the full-resolution image. Detection needs no AI model or internet connection; complex backgrounds or overlapping subjects may require manual adjustment.
 
-### Settings and portable backups
+**Resize** provides custom dimensions, an aspect ratio lock between width and height, and proportional Fit into previews. **Transform** provides rotation, flipping, straightening and four-corner perspective correction.
 
-Click the **Settings** icon in the top toolbar to open **Library settings**. Choose **Appearance** (Dark, Light or System). The preference applies to the library and editor and is included in the JSON settings. Here you can also choose your **Default export format** (JPEG, PNG, or WebP) and **Default export quality**. Set **Default Smart Crop margin (px)** to your preferred crop buffer. This preference is included in your saved catalog.
+### Creative tools and layers
 
-The settings window also provides three options:
+| Tool | Usage |
+| --- | --- |
+| Select | Move, resize or delete objects; double-click text to edit |
+| Frames | Apply a frame immediately and edit style, color, thickness and opacity; choose None to remove it |
+| Text | Click the image and type; Enter finishes, Shift+Enter adds a line break, Escape cancels |
+| Watermark | Add text or an imported image with adjustable position, size and opacity |
+| Elements | Add arrows, lines, rectangles, ellipses, callouts, markers and highlights |
+| Draw | Create freehand strokes as editable layers |
+| Privacy | Paint blur or pixelation over sensitive details |
 
-- **Download portable catalog backup:** Downloads `image-studio-backup.json` to keep as a separate backup or transfer to another computer.
-- **Export JSON settings + catalog:** Saves your catalog and preferences to `image-studio.json`, directly in your main folder when permitted or as a download.
-- **Import JSON settings + catalog:** Restores your catalog and preferences from a saved JSON file.
+The Layers dock supports selection, reordering, visibility, locking, duplication, editing and deletion of overlays. It can be collapsed or scrolled independently. The background photograph is separate. Selected resizable objects have eight handles.
 
-Library catalog JSON files contain your organization and preferences, not the actual photos or edited image files. Portable `.istudio` projects are separate and do contain image data. Back up your images separately. If you switch browsers or computers, open the corresponding image folder before importing your catalog.
+Privacy strokes modify the working raster. Verify exported results when obscuring sensitive information; opaque covering is safer than light blur.
 
-### Saving edited images
+### Workspace, comparison and history
 
-Select an image and click **Edit image**, or double-click its thumbnail to open the editor. Choose JPEG, PNG, or WebP as the output format, then use:
+- Use the mouse wheel to zoom around the cursor, Fit to recenter, or 100% for actual size. Hold H, toggle the hand button or use the middle mouse button to pan. Escape exits Pan mode.
+- Drag from the top or left ruler to create guides. Move guides by dragging, or remove them by dragging outside the workspace or pressing Delete while focused. Crop edges, text and watermarks can snap to guides, image edges and the center.
+- Use View to toggle rulers, guides, rule-of-thirds grid and snapping. Workspace guides and comparison overlays are never exported.
+- Compare displays a draggable before/after divider, aligned through affine geometry changes. Comparison is unavailable during an active crop or after nonlinear perspective correction; Undo perspective correction to restore it.
+- Undo and Redo restore editing states. Adjustment history stores parameters and canvas references; raster operations create checkpoints. Perspective correction flattens overlays after confirmation. Large images use smaller interactive previews and full working resolution for export.
 
-- **Download:** Download an edited copy of the image.
-- **Save to folder:** Save an edited copy alongside the original when folder write access is available. With read-only imports, Image Studio uses a download instead.
+Closing the editor prompts for confirmation if edits or previews are unsaved. Apply or cancel pending previews before export. When editing from a library, previous and next controls beside the filename navigate between images.
 
-To resize or convert multiple images at once, select them in the gallery, click **Batch**, choose your output settings, and click **Export ZIP**.
+## Actions and batch processing
 
-Your original images are preserved when exporting edited copies or processing images in batches.
+Actions automate repeatable sequences of editing and export operations. Open **Actions** in the editor or library, create a named workflow, add operations, configure their settings and arrange their execution order.
 
-## Browser and privacy notes
+For example, a website image workflow could run Auto Improve, resize to a maximum width of 1400 px, apply a watermark, set WebP output and export the result.
 
-Image Studio works with your selected images locally in your browser; it does not upload them to an Image Studio server. For the best folder-access experience, use a recent desktop version of Chrome or Edge. Other browsers may offer different folder access and saving options.
+Actions support adaptive enhancement, fixed adjustments, curves, HSL, Levels, Smart Crop, transformations, resizing, frames, watermarks, titles, metadata and export settings. Output settings control format, quality, naming and optional target file size. Export must be the last operation.
 
-When opened directly from your computer, you can still edit images and download your results. Saving changes directly back into a folder depends on browser support and permissions and may require using the hosted version instead.
+- **Create action from current edits:** Capture reusable adjustments, Auto Improve, Levels, visible overlays and frames. Previously baked crop, resize and retouch operations must be added separately.
+- **Current Color Adjustments:** Automatically snapshot manual adjustment values, curves, HSL and Levels when added to an Action. The captured settings are reused unchanged. Remove and re-add the step to capture new values. New snapshots require an open image.
+- **Manage Actions:** Inspect ordered steps and settings, run, edit custom workflows, duplicate, delete or restore built-in Actions. Import and export Actions as JSON.
 
-Some interface icons and ZIP export rely on libraries loaded over the internet. If the ZIP library is unavailable, Image Studio can download up to 20 batch-selected images individually instead. Browser preferences and folder permissions may be separate between the downloaded and online versions.
+Run Actions against selected library images to process them as a batch, exporting a ZIP by default. Basic conversion and resizing are also available through Batch. Originals are preserved during batch export.
 
-## Development and regression testing
+Actions are stored in preferences and library backups. The previous Recipes system is replaced without migration. Action execution in the editor flattens the current image and overlays, with pixel Undo available; exported files and metadata changes are not undone. Action recording is not included.
 
-Image Studio includes automated regression tests for image correction, AI restoration selection and blending, crop workflows, action capture and resize previews. The runner also checks JavaScript syntax.
+## Image information and metadata
 
-- **Windows:** Double-click `Run-Regression-Tests.bat` to run the checks and open the HTML report.
-- **Any platform:** With Node.js installed, run `node tests/run-regression.cjs` from the repository root. No npm dependencies are required.
-- **Photographic quality:** Open `tests/photo-lab.html` to compare native correction results and export diagnostic measurements.
-- **Browser compatibility:** Open `tests/release-checklist.html` to record manual interaction and compatibility checks.
+Click the information icon beside the editor filename to view and edit titles, descriptions, keywords, alternative text, author, copyright, credit and supported EXIF camera fields.
 
-GitHub Actions runs the regression workflow on pushes and pull requests, and supports manual execution. Results and downloadable HTML reports are available in the [Actions tab](https://github.com/chris-hanscom/imagestudio/actions/workflows/regression.yml). Automated checks do not replace live browser testing or actual AI model inference validation.
+JPEG, PNG and WebP exports embed XMP and a sanitized EXIF subset. GPS and unsupported tags are omitted; Strip all metadata also removes descriptive metadata. Existing IPTC-IIM and maker notes are not read or preserved.
 
-See [Regression testing documentation](REGRESSION-TESTING.md) for the complete testing process and release checklist.
+Optional AI metadata generation uses the quantized Xenova ViT-GPT2 captioning model through Transformers.js. Titles and keywords are derived from the generated caption. Suggestions remain editable and should be reviewed for accuracy. Model files require an initial internet download; inference runs locally. Actual inference has not been validated in the build environment.
+
+## Image library and editable projects
+
+### Organizing images
+
+Open a main folder, add files from other folders or add loose images without moving originals. Use the folder tree, breadcrumbs, grid or list views, thumbnail sizing, Shift-click selection and right-click actions to navigate. Organize images with favorites, ratings, tags, notes and collections.
+
+### Catalogs and preferences
+
+Image Studio stores organization and preferences in `image-studio.json`. With folder write access, it saves this catalog in the main folder; otherwise browser caching or a downloaded backup is used. Use Save library JSON or Load library JSON under Quick actions to save or restore a catalog manually. Opening a folder loads its catalog automatically when accessible.
+
+Library settings include appearance, default export format and quality, Smart Crop margin and portable JSON import/export. Download portable catalog backup creates `image-studio-backup.json` for transferring or safeguarding the catalog.
+
+Catalogs do not contain photographs. Keep original filenames and relative paths intact, back up images separately and open the corresponding folder before restoring a catalog. Loading a catalog replaces current catalog information and collections.
+
+### Editable projects
+
+Use **Project → Save project** to download a portable `.istudio` file containing the original image, working raster, global adjustments, editable layers and guides. Reopen it from the Project menu or the welcome screen. Projects contain image data and may be large; they do not contain Undo/Redo history.
+
+## Saving and exporting
+
+Choose JPEG, PNG or WebP and the desired quality in the editor.
+
+| Option | Result |
+| --- | --- |
+| Download | Saves an edited copy through the browser |
+| Save to folder | Saves a separate edited copy alongside the original when folder write access is available |
+| Overwrite original | Available from the Save to folder dropdown; explicitly replaces a JPEG, PNG or WebP in its original format after confirmation |
+| Export ZIP | Packages multiple processed images together |
+
+Browse a folder and grant read/write permission to enable direct saving. Reopen last and Save to folder request write access when necessary. Individual file imports cannot grant access to their source directory; Download is the fallback when folder access is unavailable. Original files remain unchanged unless you explicitly overwrite them.
+
+## Browser compatibility and privacy
+
+Image Studio runs in the browser using local image processing. It does not upload selected images to an Image Studio server.
+
+Chrome and Edge offer the best desktop folder-access experience. Other browsers may support editing and downloading but have different folder permissions and clipboard capabilities. Direct folder saving may require the hosted application. Browser preferences and permissions may differ between online and local copies.
+
+Some icons, ZIP export and optional AI functionality use third-party scripts or model downloads. Review these dependencies before working with sensitive images. If the ZIP library is unavailable, up to 20 selected images can be downloaded individually instead. Native Smart Crop and conventional image correction do not require downloaded AI models.
+
+## Development and testing
+
+Image Studio uses HTML, CSS, JavaScript and browser Canvas processing. The application is served as static files through GitHub Pages, with Node.js used only for development and automated testing.
+
+### Repository structure
+
+```text
+.github/workflows/   GitHub Actions regression workflow
+docs/                Browser application
+  assets/css/        Stylesheets
+  assets/js/         Editor, library and processing modules
+screenshots/         README screenshots
+tests/               Regression tests and testing tools
+Run-Regression-Tests.bat
+REGRESSION-TESTING.md
+CHANGELOG.md
+LICENSE
+```
+
+### Automated regression testing
+
+With Node.js installed, run the following from the repository root:
+
+```sh
+node tests/run-regression.cjs
+```
+
+On Windows, double-click `Run-Regression-Tests.bat` or execute it in PowerShell:
+
+```powershell
+.\Run-Regression-Tests.bat
+```
+
+No npm dependencies are required. The runner checks JavaScript syntax and regression suites covering Auto Improve, AI selection and blending, Smart Crop, crop workflow and subject switching, Action capture and resize previews. It generates an HTML results report.
+
+### Photographic and browser validation
+
+| Tool | Purpose |
+| --- | --- |
+| [Photographic testing lab](tests/photo-lab.html) | Compare native correction results and export diagnostic measurements |
+| [Release checklist](tests/release-checklist.html) | Record browser interaction and compatibility checks |
+| [Regression testing guide](REGRESSION-TESTING.md) | Full testing procedure and release checklist |
+
+Automated tests protect expected behavior but do not replace live browser checks, photographic quality review or actual AI inference testing.
+
+### Continuous integration
+
+The [GitHub Actions regression workflow](https://github.com/chris-hanscom/imagestudio/actions/workflows/regression.yml) runs on pushes and pull requests and can also be triggered manually. Results and downloadable HTML reports are available from the workflow page. The README status badge reflects the workflow's status.
+
+## Feedback and contributions
+
+Bug reports, feature suggestions and contributions are welcome through [GitHub Issues](https://github.com/chris-hanscom/imagestudio/issues) and pull requests. Include reproduction steps and browser details when reporting a bug. Run the regression suite before submitting code changes and add tests for new behavior or bug fixes where practical.
 
 ## License
 
 Image Studio is open source under the [MIT License](LICENSE).
 
 Copyright © 2026 Chris Hanscom (Veign).
-
-### Saving to the source folder
-Use Browse a folder and grant read/write access. Reopen last and Save to folder request write access when necessary. Individual file imports cannot access their source directory; editor export falls back to Download if folder access is unavailable.
-
-### Save and crop shortcuts
-
-Use the arrow beside **Save to folder** to explicitly overwrite the original JPEG, PNG or WebP in its original format. Confirmation and folder write access are required. The primary button still saves a separate copy. A floating Apply crop / Cancel control appears near manual and Smart Crop selections; there are no duplicate sidebar buttons. Crop opens in Free crop initially and remembers the last manual ratio or Smart mode during the session. Undo and Redo restore the crop tool to that mode. Applying or cancelling clears the selection without leaving Crop.
-
-### Auto Improve adjustment layer
-
-Automatic correction is evaluated on the working base photograph, before manual adjustments and overlays, and appears in Layers. Hide or delete the correction independently, or click its name to adjust strength. Color & Tone Only excludes all automatic spatial/detail processing and AI; its automatic black point, midtone gamma and white point are calculated internally; manual Levels remain independently editable. Older saved color-only project plans retain their original behavior. Re-running replaces the automatic adjustment rather than stacking it. Editable projects retain the correction and any accepted AI raster. Crop, resize, rotate and flip preserve the automatic correction layer and manual photo settings when an automatic correction exists and no legacy masks are present. Retouch, perspective and other raster commits can still bake adjustments; Undo restores the pre-commit state. Actions executed in the editor still flatten their results. The native engine uses conservative rendered-sRGB heuristics, not camera RAW calibration; intentional casts and difficult lighting may require manual adjustment.
