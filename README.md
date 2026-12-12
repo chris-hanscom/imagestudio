@@ -10,7 +10,7 @@ Image Studio is an open-source image library, photo editor and batch-processing 
 
 Images are processed locally in your browser. Open a single photograph for a quick edit or manage an entire folder of images.
 
-**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.6.17**
+**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.6.18**
 
 ## Screenshots
 
@@ -129,6 +129,8 @@ Smart Crop combines background connectivity, color and texture contrast, multi-s
 The Layers dock supports selection, reordering, visibility, locking, duplication, editing and deletion of overlays. It can be collapsed or scrolled independently. The background photograph is separate. Selected resizable objects have eight handles.
 
 Privacy strokes modify the working raster. Verify exported results when obscuring sensitive information; opaque covering is safer than light blur.
+
+Frame settings appear above the style gallery when a frame is selected. Adjust color, thickness and opacity live; Filmstrip also supports horizontal and vertical orientation.
 
 ### Workspace, comparison and history
 
@@ -261,3 +263,4 @@ Bug reports, feature suggestions and contributions are welcome through [GitHub I
 Image Studio is open source under the [MIT License](LICENSE).
 
 Copyright © 2026 Chris Hanscom (Veign).
+

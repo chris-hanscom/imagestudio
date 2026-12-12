@@ -1,3 +1,9 @@
+## 3.6.18
+
+- Move live frame settings above the style gallery, with horizontal and vertical filmstrip options.
+- Render film perforations without erasing photo pixels; preserve orientation in Actions and projects.
+- Keep Actions grouped with editor commands and reserve space for the unsaved indicator beside the filename.
+
 ## 3.6.17
 
 - Move Color & Tone Only explanatory text into a compact information control with hover help and click/tap disclosure. No correction algorithm changes.
