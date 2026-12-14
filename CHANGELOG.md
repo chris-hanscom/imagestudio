@@ -1,3 +1,14 @@
+## 3.7.2
+
+- Add optional Windows desktop shortcut for the downloaded repository, including Explorer drag-and-drop through a temporary token-protected loopback transfer.
+- Retain hosted PWA installation and OS file handling. Document both workflows and their limitations.
+
+## 3.7.1
+
+- Optional desktop PWA installation with icons and supported image file associations.
+- Route OS-launched images through the existing editor or gallery; request a new window and protect open edits.
+- Keep normal browser and local HTML usage unchanged; no offline cache or new runtime dependency.
+
 ## 3.7.0
 
 - Add experimental on-demand HEIC/HEIF, TIFF and camera RAW imports with shared editor, gallery and batch decoding.

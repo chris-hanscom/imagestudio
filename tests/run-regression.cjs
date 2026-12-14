@@ -3,6 +3,7 @@ const root=path.resolve(__dirname,'..'), tests=fs.readdirSync(__dirname).filter(
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const checks=tests.map(f=>({name:f,args:['--test',path.join(__dirname,f)]}));
 for(const f of fs.readdirSync(path.join(root,'docs/assets/js')).filter(f=>f.endsWith('.js')).sort()) checks.push({name:'Syntax: '+f,args:['--check',path.join(root,'docs/assets/js',f)]});
+for(const f of fs.readdirSync(path.join(root,"docs/assets/pwa")).filter(f=>f.endsWith(".js")).sort()) checks.push({name:"Syntax: "+f,args:["--check",path.join(root,"docs/assets/pwa",f)]});
 const results=checks.map(c=>{const start=Date.now(),r=spawnSync(process.execPath,c.args,{cwd:root,encoding:'utf8',timeout:120000,maxBuffer:4*1024*1024});const ok=r.status===0&&!r.error;console.log(`${ok?'PASS':'FAIL'} ${c.name}`);return {...c,ok,ms:Date.now()-start,output:[r.stdout,r.stderr,r.error?.message].filter(Boolean).join('\n')};});
 if(!tests.length)results.push({name:'Test discovery',ok:false,ms:0,output:'No .test.cjs files found. Restore the original tests directory.'});
 const passed=results.filter(r=>r.ok).length;const report=path.join(__dirname,'regression-report.html');

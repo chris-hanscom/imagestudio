@@ -10,7 +10,7 @@ Image Studio is an open-source image library, photo editor and batch-processing 
 
 Images are processed locally in your browser. Open a single photograph for a quick edit or manage an entire folder of images.
 
-**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.7.0**
+**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.7.2**
 
 ## Screenshots
 
@@ -67,6 +67,32 @@ Keep the `docs/assets` folder alongside `index.html`. No build step, local serve
 - **Open editing project / Load library JSON:** Resume an editable project or restore catalog information.
 
 Use the Close folder (×) control at the far right of the library header to return to the welcome screen.
+
+### Desktop integration (optional)
+
+Choose the local Windows shortcut if you keep a downloaded copy on your computer, or the hosted PWA if you prefer GitHub Pages. Neither changes the core editor or requires Node.js, Python, Electron or an administrator account.
+
+#### Option 1: Local Windows desktop shortcut
+
+1. Extract the complete repository into a permanent folder, for example `C:\Tools\imagestudio`.
+2. Double-click `Install Desktop Shortcut.cmd` in the repository root. Review the included scripts if desired before running them. This creates **Image Studio (Local)** on your desktop.
+3. Double-click the shortcut to open your local `docs/index.html`, or drag supported images from File Explorer onto the shortcut. One image opens in the editor; multiple images open in the gallery.
+4. To remove the shortcut, double-click `Remove Desktop Shortcut.cmd`. If you move the repository, run the installation script again from the new location.
+
+The shortcut uses Windows PowerShell 5.1, already included with Windows 10/11. The setup and launch commands use a process-scoped execution-policy bypass for these scripts only; they do not change the system policy. Organization policy may still prevent execution. No registry association or default-app changes are made.
+
+Double-clicking without images opens the normal local HTML file. Dropping images launches a temporary loopback-only HTTP connection on a random port, with a one-time random token for selected files; the helper shuts down after transfer or timeout. No permanent server, uploaded image or temporary image copy is required. The local bridge supports up to 20 files, 150 MB per file and 512 MB total. Ordinary local HTML usage does not have those bridge limits. A launched file does not grant source-folder access; use Download or reopen the folder separately. The temporary browser origin has separate preferences and folder permissions, and refreshing it after the helper stops will not reload the app. Optional CDN libraries and extended-format decoders still need internet access when not cached. Windows drag-and-drop requires real-device validation.
+
+#### Option 2: Hosted desktop app (PWA)
+
+1. Open [Image Studio](https://chris-hanscom.github.io/imagestudio/) in desktop Chrome or Edge after the updated site has been published.
+2. Click **Install app** when offered, or use the browser's app installation menu (Chrome: Cast, save and share; Edge: Apps, depending on version).
+3. Choose the desktop shortcut option if offered, or find Image Studio in the Windows Start menu.
+4. Right-click a supported image in File Explorer, choose **Open with**, and select Image Studio if listed. Approve the file-handling permission when prompted. One file opens in the editor; multiple files delivered in one launch open in the gallery. Windows/browser versions may launch separate windows for multiple files.
+
+The PWA requests a new window to protect existing edits. Files are read locally; file association launches do not grant source-folder access. Dragging onto a PWA desktop icon depends on Windows and the browser and is not guaranteed; drag into the open application or use **Open with** instead. The hosted PWA uses GitHub Pages and does not add an offline cache or bundle external decoders. Uninstall it through the browser's installed-app management menu. The regular online and local HTML workflows remain available without installation.
+
+See [Microsoft's PWA file handling documentation](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps-chromium/how-to/handle-files) for browser-specific details.
 
 ## Photo editing
 
