@@ -1,3 +1,10 @@
+## 3.7.4
+
+- Refine the Text tool with selection-first hit testing, handle priority, real move/resize cursors, proportional text resizing, and a drag threshold that avoids selection-only Undo entries.
+- Edit titles and subtitles directly on the canvas with a native caret and selection; no detached entry box. Add a compact selection-aware formatting flyout.
+- Tighten title/subtitle spacing using font metrics, and add a customizable Pill preset (15 total).
+- Keep styles and editable layers on the native Canvas render/export path; add regression checks for text geometry, hit testing, and placement.
+
 ## 3.7.3
 
 - Add a visual Text style gallery with 14 presets, including nine new thumbnail and reel treatments: Bold outline, Thumbnail pop, Drop shadow, Sticker, Caption bar, Highlight, Retro depth, Neon glow and Outline only.

@@ -20,7 +20,7 @@ const resizeValues3611=setResizeValues;setResizeValues=function(){resizeValues36
 // Capture pan before crop/text/retouch/layer tools see the pointer. H is momentary.
 let panToggle3611=false,panHeld3611=false,panDrag3611=null;
 function panActive3611(){return panToggle3611||panHeld3611}
-function syncPan3611(){stage.classList.toggle('pan-ready3611',panActive3611()||!!panDrag3611);stage.classList.toggle('pan-drag3611',!!panDrag3611);$('pan3611').setAttribute('aria-pressed',String(panActive3611()))}
+function syncPan3611(){stage.classList.toggle('pan-ready3611',panActive3611()||!!panDrag3611);stage.classList.toggle('pan-drag3611',!!panDrag3611);$('pan3611').setAttribute('aria-pressed',String(panActive3611()));requestPrecision()}
 function resetPan3611(){panToggle3611=panHeld3611=false;if(panDrag3611){const id=panDrag3611.id;panDrag3611=null;if(stage.hasPointerCapture(id))stage.releasePointerCapture(id)}syncPan3611()}
 $('pan3611').onclick=()=>{panToggle3611=!panToggle3611;syncPan3611()};
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&(panActive3611()||panDrag3611)&&$('editorModal').classList.contains('show')&&!document.querySelector('.modal.show:not(#editorModal),dialog[open]')){e.preventDefault();e.stopImmediatePropagation();resetPan3611();return}if(e.key.toLowerCase()!=='h'||!$('editorModal').classList.contains('show')||e.ctrlKey||e.altKey||e.metaKey||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName)||e.target?.isContentEditable||document.querySelector('.modal.show:not(#editorModal)')||document.querySelector('dialog[open]'))return;e.preventDefault();if(e.repeat)return;panHeld3611=true;syncPan3611()},true);

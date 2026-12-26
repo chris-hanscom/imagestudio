@@ -124,3 +124,15 @@
 .text-style-choice373:focus-visible{outline:2px solid #87adff;outline-offset:2px}
 .text-style-choice373:disabled{opacity:.55;cursor:not-allowed}
 [data-theme=light] .text-style-choice373:not([aria-pressed=true]){background:#f0f3f8;color:#26374d}
+
+/* Text editing stays at the rendered glyphs. Only the native caret/selection is
+   overlaid; Canvas remains the visible styled text and export source. */
+.inline-text-editor.text-inplace374{position:absolute;z-index:8;min-width:0;max-width:none;min-height:0;margin:0;padding:0;border:0;outline:0;box-shadow:none;border-radius:0;background:transparent;color:transparent;caret-color:#57a9ff;resize:none;overflow:hidden;white-space:pre;text-align:center;cursor:text;box-sizing:border-box;transform-origin:center;letter-spacing:normal;text-shadow:none}
+.inline-text-editor.text-inplace374:focus{outline:0;box-shadow:none}
+.inline-text-editor.text-inplace374::placeholder{color:#d9e8ff;opacity:1;text-shadow:0 1px 3px #000}
+.inline-text-editor.text-inplace374::selection{background:rgba(70,151,255,.42);color:transparent}
+.text-flyout374{position:absolute;z-index:12;display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:5px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);box-shadow:0 4px 14px #0005;max-width:100%;font-size:12px;line-height:1.2;cursor:default}
+.text-flyout374.hidden{display:none}
+.text-flyout374 :is(button,input,select){height:29px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--text);padding:3px 5px;min-width:0;font-size:12px}
+.text-flyout374 button{width:29px;cursor:pointer}.text-flyout374 input[type=color]{width:30px;padding:2px;cursor:pointer}.text-flyout374 select{max-width:120px;cursor:pointer}
+.text-flyout374 input[type=number]{width:60px;appearance:textfield}.text-flyout374 input::-webkit-inner-spin-button{appearance:none}.fly-size374{display:flex;align-items:center;gap:3px;margin:0;color:var(--muted)}

@@ -10,7 +10,7 @@ Image Studio is an open-source image library, photo editor and batch-processing 
 
 Images are processed locally in your browser. Open a single photograph for a quick edit or manage an entire folder of images.
 
-**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.7.3**
+**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.7.4**
 
 ## Screenshots
 
@@ -150,13 +150,15 @@ Smart Crop combines background connectivity, color and texture contrast, multi-s
 | --- | --- |
 | Select | Move, resize or delete objects; double-click text to edit |
 | Frames | Apply a frame immediately and edit style, color, thickness and opacity; choose None to remove it |
-| Text | Pick a visual style, click the image and type; Enter finishes, Shift+Enter adds a line break, Escape cancels |
+| Text | Pick a style and click an empty area to place text. Click an existing layer to select, drag to move, use handles to resize, or double-click to edit in place. |
 | Watermark | Add text or an imported image with adjustable position, size and opacity |
 | Elements | Add arrows, lines, rectangles, ellipses, callouts, markers and highlights |
 | Draw | Create freehand strokes as editable layers |
 | Privacy | Paint blur or pixelation over sensitive details |
 
-The Text tool includes 14 visual presets for YouTube thumbnails, reels, titles and captions. Choose bold outlines, thumbnail pop, drop shadows, sticker text, caption bars, highlights, retro depth, neon glow or outline-only lettering, alongside the existing styles. Pick a preset before placing text or apply it live to an existing unlocked text layer. Adjust font, size, text color, effect color, subtitle and opacity; each layer stays editable, and presets use the same Canvas renderer for previews, exports, projects and Actions. Font availability varies by operating system; native fallback fonts require no downloads.
+The Text tool includes 15 visual presets for YouTube thumbnails, reels, titles and captions. Choose bold outlines, thumbnail pop, drop shadows, sticker text, caption bars, pill badges, highlights, retro depth, neon glow or outline-only lettering, alongside the existing styles. Pick a preset before placing text or apply it live to an existing unlocked text layer. Adjust font, size, text color, effect color, subtitle and opacity; each layer stays editable, and presets use the same Canvas renderer for previews, exports, projects and Actions. Font availability varies by operating system; native fallback fonts require no downloads.
+
+Text editing stays at the rendered position on the image. Double-click the title or subtitle (or press F2/Enter on a selected text layer) to edit it directly. Enter finishes editing, Shift+Enter adds a line break to the title, and Escape cancels. Drag a selected text layer or its handles for proportional resizing; click empty space once to deselect before placing another layer. A compact formatting bar follows the selected text and provides font, size, text/effect colors and presets. Formatting applies to the whole text layer, not individual letters. The bar, caret and handles are editor-only and are not exported.
 
 The Layers dock supports selection, reordering, visibility, locking, duplication, editing and deletion of overlays. It can be collapsed or scrolled independently. The background photograph is separate. Selected resizable objects have eight handles.
 
