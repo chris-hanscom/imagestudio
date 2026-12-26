@@ -176,7 +176,8 @@ function hitText374(n){return textHit374(advanced.layers,selectedLayer,n,layerLo
 function textEditPart374(l,n){
   if(!l.subtitle)return 'text';const ctx=canvas.getContext('2d');ctx.save();
   const m=textLayout373(ctx,l),scale=textScale374(m,l.w*canvas.width,l.h*canvas.height);ctx.restore();
-  return layerLocal35(l,n)[1]>(m.rows.at(-1).baseline+m.subtitleY)/2*scale?'subtitle':'text';
+  const last=m.rows.at(-1),boundary=(last.baseline+last.d+m.sub.baseline-m.sub.a)/2;
+  return layerLocal35(l,n)[1]>boundary*scale?'subtitle':'text';
 }
 function startTextDrag375(layer,handle,e,n){
   if(layer.locked)return;
@@ -228,7 +229,7 @@ stage.addEventListener('wheel',e=>{if(!E.base)return;e.preventDefault();const r=
 $('retouchMode').value='blur';$('retouchHint').textContent='Click or drag to obscure details. Undo removes the last stroke.';$('retouchMode').onchange=()=>{$('retouchHint').textContent='Click or drag to obscure details. Undo removes the last stroke.'};
 
 for(const id of ['editZoomFit','editZoomActual']){const prior=$(id).onclick;$(id).onclick=()=>{stage.style.padding='';prior();stage.scrollLeft=Math.max(0,(stage.scrollWidth-stage.clientWidth)/2);stage.scrollTop=Math.max(0,(stage.scrollHeight-stage.clientHeight)/2)}}
-const oldStart351=workspaceStart;workspaceStart=function(){stage.style.padding='';oldStart351()};
+const oldStart351=workspaceStart;workspaceStart=function(){stage.style.padding='';if(E.base)$('overlaySize').value=defaultTextSize376(E.base.width,E.base.height);oldStart351()};
 
 // The flyout formats only a non-empty character selection. Presets and
 // effect/background settings remain in the whole-layer sidebar.
@@ -290,7 +291,7 @@ function positionRichEditor375(state,r){
   const l=state.layer,g=state.geometry=textEditorGeometry375(state),z=Math.min(r.sx,r.sy)*g.scale,a=(l.angle||0)*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
   const cx=r.x+l.x*r.w,cy=r.y+l.y*r.h,rows=g.rows;
   if(!rows.length)return;
-  const width=Math.max(g.size*(state.input.value?1.2:2.65),...rows.map(r=>r.width))+g.size*.12,top=g.selectionTop-g.size*.035,bottom=g.selectionBottom+g.size*.035,mid=(top+bottom)/2;
+  const localSize=Math.max(...rows.map(r=>r.maxSize)),width=Math.max(localSize*(state.input.value?1.2:2.65),...rows.map(r=>r.width))+localSize*.12,top=g.selectionTop-localSize*.035,bottom=g.selectionBottom+localSize*.035,mid=(top+bottom)/2;
   Object.assign(state.surface.style,{left:cx-si*mid*z+'px',top:cy+co*mid*z+'px',width:Math.max(4,width*z)+'px',height:Math.max(4,(bottom-top)*z)+'px',transform:'translate(-50%,-50%) rotate('+(l.angle||0)+'deg)'});
   state.placeholder.classList.toggle('hidden',!!state.input.value);state.placeholder.style.font=textFont373(l,Math.max(3,g.size*z));
   const sel=textSelection375(state),ctx=canvas.getContext('2d');ctx.save();
@@ -304,7 +305,7 @@ function positionRichEditor375(state,r){
     mark(x,row.top,0,row.bottom-row.top,true);
   }else{
     for(const row of rows){const a=Math.max(sel.start,row.start),b=Math.min(sel.end,row.end);if(a<b||sel.start<=row.end&&sel.end>row.end){
-      const x=textCaretX375(ctx,row,a),end=textCaretX375(ctx,row,Math.max(a,b)),newline=sel.end>row.end?Math.max(2,g.size*.10):0;
+      const x=textCaretX375(ctx,row,a),end=textCaretX375(ctx,row,Math.max(a,b)),newline=sel.end>row.end?Math.max(2,row.maxSize*.10):0;
       mark(x,row.top,end-x+newline,row.bottom-row.top);
     }}
   }

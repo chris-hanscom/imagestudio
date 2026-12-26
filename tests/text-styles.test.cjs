@@ -52,18 +52,18 @@ test('gallery uses exact layer painter and preset changes update an existing lay
  assert.match(simple,/refreshTextLayers373\(\);if\(tool==='text'\|\|tool==='selection'\)syncText351/);
  assert.match(read('assets/js/actions362.js'),/paintLayer35\(ctx,c,l\)/);
 });
-test('pill has a true capsule radius and an editable fill color',()=>{
+test('pill has compact rounded corners and an editable fill color',()=>{
  const c=engine(),cv=fakeCanvas(),p=c.presets.find(x=>x.id==='pill'),l=layer(c,p,{text:'NEW',subtitle:'',fill:'#123456'});
  c.paintLayer35(cv.ctx,cv,l);
  const r=cv.ctx.calls.find(x=>x[0]==='roundRect');
- assert.ok(r);assert.equal(r[5],r[4]/2);assert.ok(r[3]>r[4]);assert.equal(r[6],'#123456');
+ assert.ok(r);assert.ok(r[5]>0&&r[5]<r[4]/2);assert.equal(r[5],l.fontSize*.32);assert.ok(r[3]>r[4]);assert.equal(r[6],'#123456');
 });
 test('title and subtitle use tight glyph-relative spacing and editor layout shares those baselines',()=>{
  const c=engine(),cv=fakeCanvas(),p=c.presets.find(x=>x.id==='title'),l=layer(c,p,{text:'TITLE',subtitle:'Subtitle'});
  // Fixed font metrics: 70% ascent, 18% descent, and a stable line box.
  cv.ctx.measureText=function(t){const size=Number(this.font.match(/([\d.]+)px/)[1]);return {width:t.length*size*.6,actualBoundingBoxAscent:size*.7,actualBoundingBoxDescent:size*.18,fontBoundingBoxAscent:size*.8,fontBoundingBoxDescent:size*.2}};
  const m=c.textLayout373(cv.ctx,l),gap=m.subtitleY-m.start-m.size*.18-m.subSize*.7;
- assert.ok(Math.abs(gap-m.size*.10)<.001);
+ assert.ok(Math.abs(gap-m.subSize*.16)<.001);
  const main=c.textInputGeometry374(cv.ctx,l,l.w*cv.width,l.h*cv.height),sub=c.textInputGeometry374(cv.ctx,l,l.w*cv.width,l.h*cv.height,'subtitle');
  const baseline=g=>g.top+(g.step-g.size)/2+g.size*.8;
  assert.ok(Math.abs(baseline(main)-m.start)<.001);assert.ok(Math.abs(baseline(sub)-m.subtitleY)<.001);assert.equal(main.scale,sub.scale);
@@ -170,4 +170,39 @@ test('the flyout applies only to a non-empty character range and does not contai
  const fly=simple.slice(simple.indexOf('function installTextFlyout374'),simple.indexOf('function syncFlyout374'));
  assert.doesNotMatch(fly,/flyTextStyle374|flyTextAccent374|chooseTextStyle373/);
  assert.match(simple,/sel\.end>sel\.start/);assert.match(simple,/e\.shiftKey\|\|e\.ctrlKey\|\|e\.metaKey/);
+});
+
+test('mixed-size lines use compact optical spacing and tight contour bounds even when base size is unchanged',()=>{
+ const c=engine(),cv=fakeCanvas(),l={text:'test\none more',fontSize:120,template:'pill',textRuns:[{start:5,end:13,scale:.4}]};
+ cv.ctx.measureText=function(t){const s=Number(this.font.match(/([\d.]+)px/)[1]);return {width:t.length*s*.6,actualBoundingBoxAscent:s*.7,actualBoundingBoxDescent:s*.1,fontBoundingBoxAscent:s*.8,fontBoundingBoxDescent:s*.2}};
+ const m=c.textLayout373(cv.ctx,l),[a,b]=m.rows,[p,q]=c.pillRows375(m);
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+ near(b.baseline-b.a-a.baseline-a.d,b.maxSize*.22);
+ near(p.width,a.width+a.maxSize*.60);near(q.width,b.width+b.maxSize*.60);
+ near(a.baseline-a.a-p.top,a.maxSize*.22);near(q.bottom-b.baseline-b.d,b.maxSize*.22);
+ near(p.top,-q.bottom);near(m.height,q.bottom-p.top+m.maxSize*.08);
+ assert.ok(a.bottom<=b.top);
+ const half=c.textLayout373(cv.ctx,{...l,textRuns:[{start:0,end:4,scale:.5},{start:5,end:13,scale:.2}]});
+ near(half.width,m.width/2);near(half.height,m.height/2);near(half.contentH,m.contentH/2);
+ assert.equal(half.maxSize,60);
+});
+test('contours merge nearly identical line widths and maintain one continuous fill across both wide and narrow steps',()=>{
+ const c=engine(),cv=fakeCanvas(),l={template:'pill',fontSize:60,text:'1234567890\n1234567890\nshort\n1234567890',textRuns:[{start:11,end:21,scale:1.02}]};
+ const m=c.textLayout373(cv.ctx,l),rows=c.pillRows375(m);
+ assert.equal(rows[0].width,rows[1].width);assert.ok(rows[2].width<rows[1].width);assert.ok(rows[2].width<rows[3].width);
+ for(let i=1;i<rows.length;i++)assert.equal(rows[i-1].bottom,rows[i].top);
+ c.pillContour375(cv.ctx,rows);assert.equal(cv.ctx.calls.filter(x=>x[0]==='fill').length,1);
+ assert.ok(cv.ctx.calls.every(x=>x.slice(1).filter(y=>typeof y==='number').every(Number.isFinite)));
+});
+test('default type size is based on the image short edge rather than zoom or previous text',()=>{
+ const c=engine();
+ assert.equal(c.defaultTextSize376(1280,720),58);
+ assert.equal(c.defaultTextSize376(1080,1920),86);
+ assert.equal(c.defaultTextSize376(1920,1080),86);
+ assert.equal(c.defaultTextSize376(4000,3000),240);
+ assert.equal(c.defaultTextSize376(20,20),8);
+ assert.equal(c.defaultTextSize376(100000,100000),2000);
+ assert.equal(c.defaultTextSize376(0,0),64);
+ assert.match(simple,/workspaceStart=function\(\).*defaultTextSize376\(E.base.width,E.base.height\)/);
+ assert.match(advancedSource,/E.base=c;\$\('overlaySize'\).value=defaultTextSize376\(c.width,c.height\)/);
 });

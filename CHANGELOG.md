@@ -1,3 +1,11 @@
+## 3.7.6
+
+- Rebuild mixed-size text layout around actual glyph bounds, with line and title/subtitle gaps that follow adjacent font sizes rather than the original base size.
+- Refine connected Pill captions with tighter proportional padding, softer rounded shoulders, and merged nearly equal widths for a cleaner single contour.
+- Tighten the text layer and direct-edit geometry; maintain independent caret targets for tightly spaced lines.
+- Choose the initial text size from the image's shorter edge, independent of zoom, for portraits, thumbnails and full-resolution photos.
+- Add regression coverage for mixed-size spacing, proportional shrinking, contour transitions and image-relative sizing. No new runtime dependencies.
+
 ## 3.7.5
 
 - Format selected characters independently, including mixed font sizes, font styles and text colors in a single editable layer. Store compact relative formatting ranges that survive layer resizing, projects and Actions.

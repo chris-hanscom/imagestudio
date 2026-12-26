@@ -10,7 +10,7 @@ Image Studio is an open-source image library, photo editor and batch-processing 
 
 Images are processed locally in your browser. Open a single photograph for a quick edit or manage an entire folder of images.
 
-**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.7.5**
+**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.7.6**
 
 ## Screenshots
 
@@ -156,7 +156,9 @@ Smart Crop combines background connectivity, color and texture contrast, multi-s
 | Draw | Create freehand strokes as editable layers |
 | Privacy | Paint blur or pixelation over sensitive details |
 
-The Text tool includes 17 visual presets for YouTube thumbnails, reels, titles and captions. Choose clean editorial and accent titles, bold outlines, thumbnail pop, drop shadows, sticker text, caption bars, connected pill badges, highlights, retro depth, neon glow or outline-only lettering. The visual gallery groups presets by titles, captions and expressive styles. Pick a preset before placing text or apply it live to an existing unlocked text layer. Adjust font, size, text color, effect color, subtitle and opacity; each layer stays editable, and presets use the same Canvas renderer for previews, exports, projects and Actions. Font availability varies by operating system; native fallback fonts require no downloads.
+The Text tool includes 17 visual presets for YouTube thumbnails, reels, titles and captions. Choose clean editorial and accent titles, bold outlines, thumbnail pop, drop shadows, sticker text, caption bars, contoured multiline pill captions, highlights, retro depth, neon glow or outline-only lettering. The visual gallery groups presets by titles, captions and expressive styles. Pick a preset before placing text or apply it live to an existing unlocked text layer. Adjust font, size, text color, effect color, subtitle and opacity; each layer stays editable, and presets use the same Canvas renderer for previews, exports, projects and Actions. Font availability varies by operating system; native fallback fonts require no downloads.
+
+New text starts at approximately 8% of the image's shorter edge. Line spacing and connected caption contours follow the measured lettering, including when individual lines use different font sizes.
 
 Text editing stays at the rendered position on the image. Double-click the title or subtitle (or press F2/Enter on a selected text layer) to edit it directly. Enter finishes editing, Ctrl+Enter or Shift+Enter adds a line break to the title, and Escape cancels. Double-click a word or drag across characters to select a range; use the compact flyout to change only the selected font, size or text color, even across lines. Reset removes the selected range’s overrides. Ctrl+Z/Ctrl+Y while editing undo/redo local text and formatting changes. Drag a selected text layer or its handles for proportional resizing; click empty space once to deselect before placing another layer. Preset, background/effect color, opacity and base font controls stay in the sidebar and affect the layer; explicitly formatted characters retain their overrides. Multiline pills connect into one rounded silhouette. Character ranges remain editable in projects, resize proportionally and use the same renderer for export and Actions. The bar, caret, selection highlight and grips are editor-only and are not exported.
 

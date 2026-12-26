@@ -22,6 +22,8 @@ Do not publish with failing automated checks, unresolved data-loss issues, or ob
 
 Text-style regression checks cover the preset catalog, shared layer painter, multiline bounds, effect drawing, color edits, locking and control synchronization. The browser release checklist also covers visual review, Undo/Redo, project saves and exports.
 
-Text interaction coverage now includes selected-handle hit priority, locked/hidden layers, proportional resize geometry (including rotation), title/subtitle baseline spacing, capsule geometry and blank-space placement/deselection. Manually exercise direct caret input and the floating toolbar using the browser checklist.
+Text interaction coverage now includes selected-handle hit priority, locked/hidden layers, proportional resize geometry (including rotation), title/subtitle baseline spacing, rounded pill geometry and blank-space placement/deselection. Manually exercise direct caret input and the floating toolbar using the browser checklist.
 
 Rich-text checks cover range isolation and normalization, insertion/deletion tracking, mixed-size rendering and caret geometry, connected pill contours, and selection-only flyout formatting. The manual browser checklist covers keyboard and mouse text selection, per-character editing, flyout focus/Undo and exported results.
+
+Optical-spacing checks verify mixed-size line gaps, proportional shrinking even when the original base size is unchanged, compact contour bounds, merged near-equal widths, and image-relative initial type sizes. Compare mixed-size and three-line captions visually at fit zoom and 100%.

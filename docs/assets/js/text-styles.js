@@ -18,7 +18,7 @@ const TEXT_STYLES373=[
   {id:'punch',label:'Thumbnail pop',font:'heavy',color:'#ffe144',fill:'#121217',sample:'WOW!'},
   {id:'shadow',label:'Drop shadow',font:'heavy',color:'#ffffff',fill:'#111827',sample:'TITLE'},
   {id:'sticker',label:'Sticker',font:'heavy',color:'#e92a47',fill:'#ffffff',sample:'POP!'},
-  {id:'pill',label:'Pill',font:'bold',color:'#ffffff',fill:'#2864ce',sample:'NEW\nTODAY'},
+  {id:'pill',label:'Pill',font:'bold',color:'#ffffff',fill:'#2864ce',sample:'NEW\nEVERY DAY'},
   {id:'caption',label:'Caption bar',font:'bold',color:'#ffffff',fill:'#111111',sample:'Caption'},
   {id:'highlight',label:'Highlight',font:'heavy',color:'#181818',fill:'#f9df58',sample:'LOOK!'},
   {id:'retro',label:'Retro depth',font:'italic',color:'#fff3cd',fill:'#c45137',sample:'RETRO'},
@@ -33,6 +33,11 @@ function textFont373(l,size,weight=l.weight||700){return `${l.fontStyle==='itali
 function textFontKey373(l){return Object.keys(TEXT_FONTS373).find(k=>{const f=TEXT_FONTS373[k];return (l.font||'system-ui')===f.font&&(l.weight||700)===f.weight&&(l.fontStyle||'normal')===f.fontStyle})||'bold'}
 function textPreset373(id){return TEXT_STYLES373.find(s=>s.id===id)||TEXT_STYLES373[0]}
 function textSize373(value){return Math.max(8,Math.min(2000,Number(value)||64))}
+// Use image pixels, never the displayed zoom or the previous photograph.
+function defaultTextSize376(w,h){
+  const short=Math.min(Number(w),Number(h));
+  return textSize373(Number.isFinite(short)&&short>0?Math.max(8,Math.round(short*.08)):64);
+}
 // Text ranges are compact UTF-16 intervals. Sizes are relative to the base layer
 // size, so project geometry, scaling and Actions preserve typographic hierarchy.
 function textRunKey375(part){return part==='subtitle'?'subtitleRuns':'textRuns'}
@@ -104,7 +109,8 @@ function resolveTextRun375(l,part,r){
 }
 function textMetrics375(ctx,t,style){
   ctx.font=textFont373(style,style.size);const s=style.size,m=ctx.measureText(t||' '),f=ctx.measureText('Mg');
-  return {width:t?m.width:0,a:Number.isFinite(m.actualBoundingBoxAscent)&&m.actualBoundingBoxAscent>0?m.actualBoundingBoxAscent:s*.74,d:Number.isFinite(m.actualBoundingBoxDescent)?Math.max(0,m.actualBoundingBoxDescent):s*.19,fa:f.fontBoundingBoxAscent??s*.8,fd:f.fontBoundingBoxDescent??s*.2};
+  const ink=!!t.trim()&&Number.isFinite(m.actualBoundingBoxAscent)&&Number.isFinite(m.actualBoundingBoxDescent)&&(m.actualBoundingBoxAscent>0||m.actualBoundingBoxDescent>0);
+  return {width:t?m.width:0,a:ink?Math.max(0,m.actualBoundingBoxAscent):s*.74,d:ink?Math.max(0,m.actualBoundingBoxDescent):s*.19,fa:f.fontBoundingBoxAscent??s*.8,fd:f.fontBoundingBoxDescent??s*.2};
 }
 function textRows375(ctx,l,part){
   const value=String(l[part]||''),runs=normalizeTextRuns375(l[textRunKey375(part)],value.length);
@@ -116,28 +122,53 @@ function textRows375(ctx,l,part){
     let x=0,maxSize=0,a=0,d=0,fa=0,fd=0;
     const segments=chunks.map(r=>{
       const style=resolveTextRun375(l,part,r),text=value.slice(r.start,r.end),m=textMetrics375(ctx,text,style),segment={...r,text,style,x,width:m.width};
-      x+=m.width;maxSize=Math.max(maxSize,style.size);a=Math.max(a,m.a);d=Math.max(d,m.d);fa=Math.max(fa,m.fa);fd=Math.max(fd,m.fd);return segment;
+      x+=m.width;
+      if(text.trim()||!t.trim()){maxSize=Math.max(maxSize,style.size);a=Math.max(a,m.a);d=Math.max(d,m.d);fa=Math.max(fa,m.fa);fd=Math.max(fd,m.fd)}
+      return segment;
     });
     return {start,end,text:t,segments,width:x,maxSize,a,d,fa,fd,baseline:0,part};
   });
+}
+// Optical line spacing is measured from visible ink, using the smaller
+// adjacent type size. Formatting a line must not leave its old line box behind.
+function textGap376(a,b,template,subtitle=false){
+  const small=Math.min(a.maxSize,b.maxSize);
+  if(template==='caption'||template==='highlight')return .13*(a.maxSize+b.maxSize)+small*.08;
+  if(template==='rule'&&subtitle)return a.maxSize*.20+small*.12;
+  if(['outline','punch','sticker','neon','hollow'].includes(template))return Math.max(small*.19,(a.maxSize+b.maxSize)*.105+small*.04);
+  if(['shadow','retro'].includes(template))return Math.max(small*.19,a.maxSize*.19+small*.07);
+  return small*(template==='pill'?.22:subtitle?.16:.19);
 }
 function textLayout373(ctx,l){
   const size=textSize373(l.fontSize),step=size*1.18,subSize=size*.53,subtitle=String(l.subtitle||'');
   ctx.textBaseline='alphabetic';
   const rows=textRows375(ctx,l,'text'),sub=subtitle?textRows375(ctx,l,'subtitle')[0]:null;
-  for(let i=1;i<rows.length;i++){
-    const prev=rows[i-1],cur=rows[i];
-    cur.baseline=prev.baseline+Math.max((prev.maxSize+cur.maxSize)*.59,prev.d+cur.a+size*.12);
+  const first=rows[0],last=rows.at(-1),all=sub?[...rows,sub]:rows;
+  for(let i=1;i<all.length;i++){
+    const prev=all[i-1],cur=all[i];
+    cur.baseline=prev.baseline+prev.d+textGap376(prev,cur,l.template,cur===sub)+cur.a;
   }
-  const first=rows[0],last=rows.at(-1),boxed=['pill','caption','highlight'].includes(l.template);
-  if(sub)sub.baseline=last.baseline+last.d+(boxed?size*.36:l.template==='rule'?size*.34:size*.10)+sub.a;
-  const all=sub?[...rows,sub]:rows,bottom=(sub||last).baseline+(sub||last).d,center=(bottom-first.a)/2;
-  for(const r of all){r.baseline-=center;r.left=-r.width/2;r.top=r.baseline-r.fa;r.bottom=r.baseline+r.fd}
-  const contentH=bottom+first.a,maxSize=Math.max(size,...all.map(r=>r.maxSize));
-  let width=Math.max(1,...all.map(r=>r.width+r.maxSize*(boxed?1.05:.9))),height=Math.max(size,contentH)+maxSize*.64;
+  const end=all.at(-1),inkTop=-first.a,inkBottom=end.baseline+end.d;
+  const maxSize=Math.max(...all.map(r=>r.maxSize)),pill=l.template==='pill',bars=['caption','highlight'].includes(l.template);
+  const pad=pill?.22:bars?.13:0;
+  const outerTop=inkTop-first.maxSize*pad,outerBottom=inkBottom+end.maxSize*pad,center=(outerTop+outerBottom)/2;
+  for(const r of all){r.baseline-=center;r.left=-r.width/2;r.top=r.baseline-Math.max(r.a,r.fa);r.bottom=r.baseline+Math.max(r.d,r.fd)}
+  // Partition the editor hit/selection areas at the space between ink rows,
+  // so tightly packed mixed sizes still have independent caret targets.
+  for(let i=1;i<all.length;i++){
+    const a=all[i-1],b=all[i],boundary=(a.baseline+a.d+b.baseline-b.a)/2;
+    a.bottom=Math.min(a.bottom,boundary);b.top=Math.max(b.top,boundary);
+  }
+  const contentH=inkBottom-inkTop;
+  let width=Math.max(1,...all.map(r=>r.width+r.maxSize*.9)),height=contentH+maxSize*.64;
   const m={size,lines:rows.map(r=>r.text),subtitle,subSize,step,widths:rows.map(r=>r.width),subWidth:sub?.width||0,start:first.baseline,subtitleY:sub?.baseline||0,contentH,width,height,rows,sub,all,maxSize};
-  if(l.template==='pill'){
-    const pills=pillRows375(m);m.width=Math.max(m.width,...pills.map(p=>p.width+maxSize*.08));m.height=Math.max(m.height,2*Math.max(...pills.flatMap(p=>[Math.abs(p.top),Math.abs(p.bottom)]))+maxSize*.1);
+  if(pill){
+    const pills=pillRows375(m);
+    m.width=Math.max(...pills.map(p=>p.width))+maxSize*.08;
+    m.height=outerBottom-outerTop+maxSize*.08;
+  }else if(bars){
+    m.width=Math.max(1,...all.map(r=>r.width+r.maxSize*.48))+maxSize*.08;
+    m.height=outerBottom-outerTop+maxSize*.08;
   }
   return m;
 }
@@ -154,21 +185,34 @@ function textInputGeometry374(ctx,l,ww,hh,part='text'){
 // A single contour with rounded convex and concave corners connects all pill lines.
 function pillRows375(m){
   const rows=m.all.map(r=>{
-    const height=Math.max(r.maxSize*1.12,r.a+r.d+r.maxSize*.24),cy=r.baseline+(r.d-r.a)/2;
-    const width=Math.max(r.width,r.maxSize*.36)+r.maxSize*.96;
-    return {width,left:-width/2,right:width/2,top:cy-height/2,bottom:cy+height/2,size:r.maxSize};
+    const width=Math.max(r.width,r.maxSize*.32)+r.maxSize*.60;
+    return {width,left:-width/2,right:width/2,top:r.baseline-r.a-r.maxSize*.22,bottom:r.baseline+r.d+r.maxSize*.22,size:r.maxSize};
   });
-  for(let i=1;i<rows.length;i++){const boundary=(rows[i-1].bottom+rows[i].top)/2;rows[i-1].bottom=boundary;rows[i].top=boundary}
+  for(let i=1;i<rows.length;i++){
+    const a=m.all[i-1],b=m.all[i],boundary=(a.baseline+a.d+b.baseline-b.a)/2;
+    rows[i-1].bottom=boundary;rows[i].top=boundary;
+  }
+  // Avoid tiny distracting steps: nearly equal lines share one side wall.
+  for(let i=0;i<rows.length;){
+    let j=i+1,min=rows[i].width,max=min,small=rows[i].size;
+    for(;j<rows.length;j++){
+      const lo=Math.min(min,rows[j].width),hi=Math.max(max,rows[j].width),s=Math.min(small,rows[j].size);
+      if(hi-lo>s*.24)break;
+      min=lo;max=hi;small=s;
+    }
+    for(let k=i;k<j;k++){rows[k].width=max;rows[k].left=-max/2;rows[k].right=max/2}
+    i=j;
+  }
   return rows;
 }
 function pillContour375(ctx,rows){
   if(!rows.length)return;
-  const first=rows[0],last=rows.at(-1);ctx.beginPath();
-  if(rows.length===1){ctx.roundRect(first.left,first.top,first.width,first.bottom-first.top,(first.bottom-first.top)/2);ctx.fill();return}
-  const points=[{x:first.left,y:first.top,r:(first.bottom-first.top)/2},{x:first.right,y:first.top,r:(first.bottom-first.top)/2}];
-  for(let i=0;i<rows.length-1;i++){const a=rows[i],b=rows[i+1],r=Math.min(a.size,b.size)*.22;points.push({x:a.right,y:a.bottom,r},{x:b.right,y:a.bottom,r})}
-  points.push({x:last.right,y:last.bottom,r:(last.bottom-last.top)/2},{x:last.left,y:last.bottom,r:(last.bottom-last.top)/2});
-  for(let i=rows.length-1;i>0;i--){const a=rows[i],b=rows[i-1],r=Math.min(a.size,b.size)*.22;points.push({x:a.left,y:a.top,r},{x:b.left,y:a.top,r})}
+  const first=rows[0],last=rows.at(-1),outer=r=>Math.min(r.size*.32,(r.bottom-r.top)/2,r.width/2);ctx.beginPath();
+  if(rows.length===1){ctx.roundRect(first.left,first.top,first.width,first.bottom-first.top,outer(first));ctx.fill();return}
+  const points=[{x:first.left,y:first.top,r:outer(first)},{x:first.right,y:first.top,r:outer(first)}];
+  for(let i=0;i<rows.length-1;i++){const a=rows[i],b=rows[i+1],r=Math.min(a.size,b.size)*.30;points.push({x:a.right,y:a.bottom,r},{x:b.right,y:a.bottom,r})}
+  points.push({x:last.right,y:last.bottom,r:outer(last)},{x:last.left,y:last.bottom,r:outer(last)});
+  for(let i=rows.length-1;i>0;i--){const a=rows[i],b=rows[i-1],r=Math.min(a.size,b.size)*.30;points.push({x:a.left,y:a.top,r},{x:b.left,y:a.top,r})}
   // Deduplicate straight edges before rounding; adjacent radii share the available segment.
   let p=points.filter((v,i)=>i===0||v.x!==points[i-1].x||v.y!==points[i-1].y);
   p=p.filter((v,i)=>{const a=p[(i+p.length-1)%p.length],b=p[(i+1)%p.length];return (v.x-a.x)*(b.y-v.y)!==(v.y-a.y)*(b.x-v.x)});
@@ -194,12 +238,12 @@ function paintStyledText373(ctx,l,ww,hh){
   }
   if(l.template==='pill'){ctx.fillStyle=accent;pillContour375(ctx,pillRows375(m))}
   if(l.template==='rule'){
-    const r=m.rows.at(-1),y=r.baseline+r.d+m.size*.10,w=Math.max(m.size*.75,Math.min(r.width,m.size*2.4)),h=m.size*.065;
+    const r=m.rows.at(-1),s=r.maxSize,y=r.baseline+r.d+s*.10,w=Math.max(s*.75,Math.min(r.width,s*2.4)),h=s*.065;
     ctx.fillStyle=accent;ctx.beginPath();ctx.roundRect(-w/2,y,w,h,h/2);ctx.fill();
   }
   for(const r of m.all){
     if(['caption','highlight'].includes(l.template)&&r.text.trim()){
-      const px=r.maxSize*.24,height=Math.max(r.maxSize*1.12,r.a+r.d+r.maxSize*.24),rad=l.template==='caption'?r.maxSize*.12:r.maxSize*.035;
+      const px=r.maxSize*.24,height=r.a+r.d+r.maxSize*.26,rad=l.template==='caption'?r.maxSize*.12:r.maxSize*.035;
       ctx.fillStyle=accent;ctx.beginPath();ctx.roundRect(r.left-px,r.baseline+(r.d-r.a)/2-height/2,r.width+2*px,height,rad);ctx.fill();
     }
     const draw=(seg,phase)=>{
@@ -234,7 +278,8 @@ function textGraphemes375(t){
   let pos=0;return [0,...Array.from(t,ch=>pos+=ch.length)];
 }
 function textIndexAt375(ctx,rows,x,y){
-  const row=rows.reduce((best,r)=>Math.abs(y-(r.top+r.bottom)/2)<Math.abs(y-(best.top+best.bottom)/2)?r:best,rows[0]);if(!row)return 0;
+  const distance=r=>Math.max(r.top-y,y-r.bottom,0);
+  const row=rows.find(r=>y>=r.top&&y<=r.bottom)||rows.reduce((best,r)=>distance(r)<distance(best)?r:best,rows[0]);if(!row)return 0;
   if(x<=row.left)return row.start;if(x>=row.left+row.width)return row.end;
   const positions=textGraphemes375(row.text);let lo=0,hi=positions.length-1;
   while(lo<hi){const mid=(lo+hi)>>1,a=textCaretX375(ctx,row,row.start+positions[mid]),b=textCaretX375(ctx,row,row.start+positions[mid+1]);if(x<(a+b)/2)hi=mid;else lo=mid+1}
