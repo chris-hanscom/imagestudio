@@ -1,3 +1,9 @@
+## 3.7.3
+
+- Add a visual Text style gallery with 14 presets, including nine new thumbnail and reel treatments: Bold outline, Thumbnail pop, Drop shadow, Sticker, Caption bar, Highlight, Retro depth, Neon glow and Outline only.
+- Apply presets directly to selected editable text layers, with customizable text and effect colors, expanded font choices, size, subtitle and opacity.
+- Use native Canvas rendering for previews and final output, keep text styles in editable projects and Actions, and synchronize controls after Undo/Redo. No new external dependencies.
+
 ## 3.7.2
 
 - Add optional Windows desktop shortcut for the downloaded repository, including Explorer drag-and-drop through a temporary token-protected loopback transfer.

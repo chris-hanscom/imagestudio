@@ -19,3 +19,5 @@ Do not publish with failing automated checks, unresolved data-loss issues, or ob
 - Extract to a path containing spaces. Install the local shortcut; double-click it without files. Drop a single JPEG, then multiple images, including a filename containing spaces and Unicode. Confirm the editor/gallery opens and original files remain unchanged. Try an unsupported extension and remove/reinstall the shortcut. Verify the temporary PowerShell process exits after transfer or timeout.
 - Publish the hosted site, install in Chrome and Edge, then use Explorer **Open with** on a JPEG. Verify file permission, correct image, and preservation of edits in existing windows. Try multiple files and document actual OS behavior. Dragging onto the installed PWA icon is not guaranteed.
 - Verify local launch and normal local HTML work without installing the PWA. Test optional extended formats separately.
+
+Text-style regression checks cover the preset catalog, shared layer painter, multiline bounds, effect drawing, color edits, locking and control synchronization. The browser release checklist also covers visual review, Undo/Redo, project saves and exports.

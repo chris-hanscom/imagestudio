@@ -10,7 +10,7 @@ Image Studio is an open-source image library, photo editor and batch-processing 
 
 Images are processed locally in your browser. Open a single photograph for a quick edit or manage an entire folder of images.
 
-**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.7.2**
+**[Launch Image Studio](https://chris-hanscom.github.io/imagestudio/)** · [Release notes](CHANGELOG.md) · Current version: **3.7.3**
 
 ## Screenshots
 
@@ -75,9 +75,9 @@ Choose the local Windows shortcut if you keep a downloaded copy on your computer
 #### Option 1: Local Windows desktop shortcut
 
 1. Extract the complete repository into a permanent folder, for example `C:\Tools\imagestudio`.
-2. Double-click `Install Desktop Shortcut.cmd` in the repository root. Review the included scripts if desired before running them. This creates **Image Studio (Local)** on your desktop.
+2. Double-click `Install-Desktop-Shortcut.cmd` in the repository root. Review the included scripts if desired before running them. This creates **Image Studio (Local)** on your desktop.
 3. Double-click the shortcut to open your local `docs/index.html`, or drag supported images from File Explorer onto the shortcut. One image opens in the editor; multiple images open in the gallery.
-4. To remove the shortcut, double-click `Remove Desktop Shortcut.cmd`. If you move the repository, run the installation script again from the new location.
+4. To remove the shortcut, double-click `Remove-Desktop-Shortcut.cmd`. If you move the repository, run the installation script again from the new location.
 
 The shortcut uses Windows PowerShell 5.1, already included with Windows 10/11. The setup and launch commands use a process-scoped execution-policy bypass for these scripts only; they do not change the system policy. Organization policy may still prevent execution. No registry association or default-app changes are made.
 
@@ -150,11 +150,13 @@ Smart Crop combines background connectivity, color and texture contrast, multi-s
 | --- | --- |
 | Select | Move, resize or delete objects; double-click text to edit |
 | Frames | Apply a frame immediately and edit style, color, thickness and opacity; choose None to remove it |
-| Text | Click the image and type; Enter finishes, Shift+Enter adds a line break, Escape cancels |
+| Text | Pick a visual style, click the image and type; Enter finishes, Shift+Enter adds a line break, Escape cancels |
 | Watermark | Add text or an imported image with adjustable position, size and opacity |
 | Elements | Add arrows, lines, rectangles, ellipses, callouts, markers and highlights |
 | Draw | Create freehand strokes as editable layers |
 | Privacy | Paint blur or pixelation over sensitive details |
+
+The Text tool includes 14 visual presets for YouTube thumbnails, reels, titles and captions. Choose bold outlines, thumbnail pop, drop shadows, sticker text, caption bars, highlights, retro depth, neon glow or outline-only lettering, alongside the existing styles. Pick a preset before placing text or apply it live to an existing unlocked text layer. Adjust font, size, text color, effect color, subtitle and opacity; each layer stays editable, and presets use the same Canvas renderer for previews, exports, projects and Actions. Font availability varies by operating system; native fallback fonts require no downloads.
 
 The Layers dock supports selection, reordering, visibility, locking, duplication, editing and deletion of overlays. It can be collapsed or scrolled independently. The background photograph is separate. Selected resizable objects have eight handles.
 

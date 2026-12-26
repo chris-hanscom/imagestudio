@@ -113,3 +113,14 @@
 .frame-settings318{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px;margin:0 0 10px}.frame-settings-head318{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}.frame-settings-head318 small{color:var(--muted);font-size:11px}.frame-fields318{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px 8px}.frame-fields318 label,.frame-orientation318 label{margin:0!important;font-size:12px}.frame-fields318 input{margin:0!important;min-width:0;width:100%}.frame-fields318 input[type=color]{height:28px!important;max-width:100%}.frame-fields318 label span{color:var(--muted);font-size:11px}.frame-orientation318{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;margin-top:7px}.frame-orientation318 select{margin:0!important}.frame-settings318.hidden,.frame-orientation318.hidden{display:none!important}
 /* Keep commands grouped at the right; dirty marker reserves its own space. */
 .editor-top-actions .editor-file318{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;overflow:hidden}.editor-top-actions .editor-file318 #editorTitle{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.editor-file318 #imageInfo362{flex:none}.editor-file318 #editorDirtyDot{flex:0 0 10px;width:10px;margin:0!important;text-align:center}.editor-file318 #editorDirtyDot.hidden{display:inline-block!important;visibility:hidden}.editor-top-actions>button,.editor-top-actions>.editor-nav354{flex-shrink:0}.editor-top-actions .editor-file318{min-width:70px}
+
+/* Compact visual type-style picker. Actual Canvas artwork, not CSS imitations. */
+.text-style-gallery373{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 9px}
+.text-style-choice373{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:4px 4px 5px;min-width:0;background:var(--panel,#202b3c);color:var(--text,#dce7f7);border:1px solid var(--line,#475876);border-radius:7px;text-align:center;font-size:11px;line-height:1.2;cursor:pointer}
+.text-style-choice373 canvas{display:block;width:100%;height:auto;aspect-ratio:2.1;border-radius:4px;background:linear-gradient(135deg,#57687d,#26364a 58%,#354456)}
+.text-style-choice373 span{min-height:14px;white-space:normal}
+.text-style-choice373:hover:not(:disabled){border-color:#8cacdf}
+.text-style-choice373[aria-pressed=true]{border-color:#87adff;box-shadow:inset 0 0 0 1px #87adff;background:#30456a;color:#fff}
+.text-style-choice373:focus-visible{outline:2px solid #87adff;outline-offset:2px}
+.text-style-choice373:disabled{opacity:.55;cursor:not-allowed}
+[data-theme=light] .text-style-choice373:not([aria-pressed=true]){background:#f0f3f8;color:#26374d}
