@@ -136,3 +136,21 @@
 .text-flyout374 :is(button,input,select){height:29px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--text);padding:3px 5px;min-width:0;font-size:12px}
 .text-flyout374 button{width:29px;cursor:pointer}.text-flyout374 input[type=color]{width:30px;padding:2px;cursor:pointer}.text-flyout374 select{max-width:120px;cursor:pointer}
 .text-flyout374 input[type=number]{width:60px;appearance:textfield}.text-flyout374 input::-webkit-inner-spin-button{appearance:none}.fly-size374{display:flex;align-items:center;gap:3px;margin:0;color:var(--muted)}
+
+/* Character selection follows Canvas metrics, including mixed type sizes. The
+   native textarea is a keyboard/clipboard/IME bridge, not a second text renderer. */
+.rich-text-surface375{position:absolute;z-index:8;cursor:text;touch-action:none;user-select:none;transform-origin:center;outline:none}
+.rich-text-marks375{position:absolute;inset:0;pointer-events:none}
+.rich-text-marks375 span{position:absolute;display:block;pointer-events:none}
+.rich-selection375{background:#4297ff60;outline:1px solid #8fc2ff50;border-radius:1px}
+.rich-caret375{background:#55aeff;box-shadow:0 0 1px #fff;animation:rich-caret375 1.1s step-end infinite}
+@keyframes rich-caret375{50%{opacity:0}}
+.rich-text-placeholder375{position:absolute;inset:0;display:grid;place-items:center;color:#d9e8ff;text-shadow:0 1px 4px #000;white-space:nowrap;pointer-events:none}
+.rich-text-placeholder375.hidden{display:none}
+.inline-text-editor.rich-text-input375{position:absolute;left:0;top:0;width:2px!important;height:20px!important;opacity:0!important;pointer-events:none;transform:none!important;overflow:hidden;white-space:pre;text-align:left;z-index:0}
+.text-grips375{position:absolute;inset:0;z-index:10;pointer-events:none}.text-grips375.hidden{display:none}
+.text-grip375{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;display:grid;place-items:center}
+.text-grip375::after{content:'';width:7px;height:7px;max-width:100%;max-height:100%;background:#fff;border:1px solid #527dc5;border-radius:1px;box-shadow:0 0 2px #0009;box-sizing:border-box}
+.text-grip375:hover::after{width:10px;height:10px;background:#7bb5ff;border-color:#fff;box-shadow:0 0 0 2px #235dba80}
+.text-gallery-group375{grid-column:1/-1;font-size:11px;font-weight:650;color:var(--muted);margin:4px 0 0;padding:2px 0;line-height:1.2}
+.text-flyout374 input[data-mixed=true]{border-style:dashed;border-color:var(--accent,#789cfb)}

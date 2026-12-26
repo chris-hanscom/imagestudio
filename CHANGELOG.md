@@ -1,3 +1,11 @@
+## 3.7.5
+
+- Format selected characters independently, including mixed font sizes, font styles and text colors in a single editable layer. Store compact relative formatting ranges that survive layer resizing, projects and Actions.
+- Show the formatting flyout only for selected characters; keep whole-layer presets and effect colors in the sidebar. Add reset-selection formatting and local edit undo/redo.
+- Connect multiline Pill backgrounds with a single rounded contour and support Ctrl+Enter as well as Shift+Enter for new lines.
+- Add Editorial and Accent title presets and group the 17 style previews by purpose. Refine resize grips with visible hover feedback and matching cursors.
+- Expand text regression coverage and update the browser checklist.
+
 ## 3.7.4
 
 - Refine the Text tool with selection-first hit testing, handle priority, real move/resize cursors, proportional text resizing, and a drag threshold that avoids selection-only Undo entries.

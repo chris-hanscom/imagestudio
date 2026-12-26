@@ -3,7 +3,7 @@ const read=f=>fs.readFileSync(path.join(__dirname,'../docs',f),'utf8');
 const source=read('assets/js/text-styles.js'),advancedSource=read('assets/js/editor-advanced.js'),simple=read('assets/js/editor-simple.js');
 function fakeCanvas(){
  const calls=[],ctx={calls,font:'',save(){calls.push(['save'])},restore(){calls.push(['restore'])},measureText(t){return {width:String(t).length*(parseFloat(this.font.match(/(\d+(?:\.\d+)?)px/)?.[1])||20)*.61}}};
- for(const method of ['scale','translate','rotate','beginPath','roundRect','rect','fill','stroke','fillText','strokeText','drawImage'])ctx[method]=(...args)=>calls.push([method,...args,ctx.fillStyle,ctx.strokeStyle]);
+ for(const method of ['scale','translate','rotate','beginPath','roundRect','rect','moveTo','lineTo','quadraticCurveTo','closePath','fill','stroke','fillText','strokeText','drawImage'])ctx[method]=(...args)=>calls.push([method,...args,ctx.fillStyle,ctx.strokeStyle]);
  return {width:1280,height:720,getContext:()=>ctx,ctx};
 }
 function engine(){
@@ -13,8 +13,8 @@ function engine(){
  return c;
 }
 const layer=(c,p,extras={})=>({id:'original',type:'text',visible:true,x:.5,y:.5,w:.9,h:.65,opacity:100,template:p.id,text:'Two lines\nSecond',subtitle:'Subtitle',fontSize:72,color:p.color,fill:p.fill,...c.fonts[p.font],...extras});
-test('all 15 unique presets use a known font and render through the layer painter',()=>{
- const c=engine();assert.equal(c.presets.length,15);assert.equal(new Set(c.presets.map(p=>p.id)).size,15);assert.equal(c.effects.size,10);
+test('all 17 unique presets use a known font and render through the layer painter',()=>{
+ const c=engine();assert.equal(c.presets.length,17);assert.equal(new Set(c.presets.map(p=>p.id)).size,17);assert.equal(c.effects.size,10);
  for(const p of c.presets){assert.ok(c.fonts[p.font]);const cv=fakeCanvas(),l=layer(c,p),before=JSON.stringify(l);c.paintLayer35(cv.ctx,cv,l);assert.equal(JSON.stringify(l),before);const calls=cv.ctx.calls;assert.ok(calls.some(x=>['fillText','strokeText'].includes(x[0])),p.id);assert.equal(calls.filter(x=>x[0]==='save').length,calls.filter(x=>x[0]==='restore').length,p.id)}
 });
 test('new effects include multiline and subtitle in their bounds and fit uniformly',()=>{
@@ -100,7 +100,7 @@ test('text tool distinguishes selection, handles, blank placement, and native ed
  advanced:{layers:[l]},selectedLayer:l.id,advancedDrag:null,preview:null,overlayPos:null,$:id=>controls[id],activeLayer351:()=>c.advanced.layers.find(x=>x.id===c.selectedLayer),
  finishText351(){},textPoint374:()=>[.5,.5],hitText374:()=>hit,refreshLayers35(){},renderOverlayOnly35(){},advancedFinish(){},requestPrecision(){},
  precisionOverlayPosition:()=>[.2,.3],canvasCoords:()=>({x:200,y:180}),textLayer35:()=>({id:'new',type:'text'}),sizeText351(){},editText351(){edits++}});
- const start=simple.indexOf("stage.addEventListener('pointerdown',e=>{",simple.indexOf('// Selected handles'));
+ const start=simple.indexOf('function startTextDrag375');
  vm.runInContext(simple.slice(start,simple.indexOf('// Hover and drag',start)),c);
  const e={target:canvas,button:0,clientX:100,clientY:100,pointerId:1,stopPropagation(){},preventDefault(){}};
  hit={layer:l,handle:'se'};callback(e);assert.equal(c.advancedDrag.type,'resizeLayer');assert.equal(edits,0);
@@ -109,7 +109,7 @@ test('text tool distinguishes selection, handles, blank placement, and native ed
  hit={};callback(e);assert.equal(c.selectedLayer,'');assert.equal(edits,0);
  callback(e);assert.equal(edits,1);
  c.panActive3611=()=>true;callback(e);assert.equal(edits,1);
- assert.match(simple,/precisionViewport\.append\(input\)/);assert.match(simple,/text-inplace374/);assert.match(simple,/textFlyout374/);
+ assert.match(simple,/precisionViewport\.append\(surface\)/);assert.match(simple,/text-inplace374/);assert.match(simple,/textFlyout374/);
 });
 test('in-place edits commit once, Escape restores original, and an empty new layer is removed',()=>{
  const c=engine(),l={id:'one',type:'text',visible:true,text:'Before',subtitle:'',fontSize:64},old={...l};
@@ -121,4 +121,53 @@ test('in-place edits commit once, Escape restores original, and an empty new lay
  start(l);l.text='Cancelled';l.fontSize=90;c.finishText351(true);assert.equal(l.text,'After');assert.equal(l.fontSize,64);assert.equal(commits,1);
  start(l);c.finishText351();assert.equal(commits,1);
  const blank={...old,id:'empty',text:''};c.advanced.layers.push(blank);start(blank,true);c.finishText351();assert.equal(c.advanced.layers.length,1);assert.equal(commits,1);assert.equal(removed,4);
+});
+test('character formatting changes only the selected interval, merges equivalent ranges, and resets cleanly',()=>{
+ const c=engine(),l={text:'First big word',subtitle:'Second line',fontSize:40,color:'#ffffff',font:'system-ui',weight:700};
+ c.setTextRange375(l,'text',6,9,{scale:2,color:'#ffcc00'});c.setTextRange375(l,'text',7,8,{font:'italic'});
+ const runs=JSON.parse(JSON.stringify(l.textRuns));assert.deepEqual(runs,[{start:6,end:7,scale:2,color:'#ffcc00'},{start:7,end:8,scale:2,color:'#ffcc00',font:'italic'},{start:8,end:9,scale:2,color:'#ffcc00'}]);
+ c.setTextRange375(l,'text',7,8,{font:undefined});assert.deepEqual(JSON.parse(JSON.stringify(l.textRuns)),[{start:6,end:9,scale:2,color:'#ffcc00'}]);
+ c.setTextRange375(l,'subtitle',0,6,{color:'#123456'});assert.equal(l.subtitleRuns[0].end,6);assert.equal(l.textRuns[0].start,6);
+ const parts=c.textSegments375(l.textRuns,l.text.length);assert.equal(parts.length,3);assert.equal(parts[0].scale,undefined);assert.equal(parts[2].color,undefined);
+ c.setTextRange375(l,'text',6,9,{scale:undefined,color:undefined,font:undefined});assert.equal(l.textRuns,undefined);assert.equal(l.subtitleRuns[0].color,'#123456');
+});
+test('format ranges survive insertions, replacements, repeated-character deletions and JSON round trips',()=>{
+ const c=engine(),l={text:'a BIG end',fontSize:40,textRuns:[{start:2,end:5,scale:2,color:'#ffee00'}]};
+ c.updateTextRuns375(l,'text','!a BIG end',{start:0,end:0});assert.equal(l.textRuns[0].start,3);assert.equal(l.textRuns[0].end,6);
+ c.updateTextRuns375(l,'text','!a HUGE end',{start:3,end:6});assert.equal(l.textRuns[0].start,3);assert.equal(l.textRuns[0].end,7);
+ c.updateTextRuns375(l,'text','!a HU\nGE end',{start:5,end:5});assert.equal(l.textRuns[0].end,8);
+ const restored=JSON.parse(JSON.stringify(l));assert.equal(restored.textRuns[0].scale,2);assert.equal(restored.text,'!a HU\nGE end');
+ const repeated={text:'aaaa',textRuns:[{start:2,end:3,color:'#112233'}]};
+ c.updateTextRuns375(repeated,'text','aaa',{start:2,end:2,type:'deleteContentForward'});assert.equal(repeated.textRuns,undefined);
+});
+test('mixed-size glyphs share a baseline and only formatted runs receive their color, font and size',()=>{
+ const c=engine(),cv=fakeCanvas(),l=layer(c,c.presets.find(p=>p.id==='plain'),{text:'A BIG word',subtitle:'',fontSize:48,textRuns:[{start:2,end:5,scale:2,color:'#ffe144',font:'heavy'}]});
+ const m=c.textLayout373(cv.ctx,l),row=m.rows[0];assert.equal(row.segments.length,3);assert.equal(row.segments[0].style.size,48);assert.equal(row.segments[1].style.size,96);assert.equal(row.segments[2].style.size,48);
+ c.paintLayer35(cv.ctx,cv,l);const calls=cv.ctx.calls.filter(x=>x[0]==='fillText');assert.deepEqual(calls.map(x=>x[1]),['A ','BIG',' word']);assert.equal(calls[0][3],calls[1][3]);assert.equal(calls[1][3],calls[2][3]);assert.equal(calls[1][4],'#ffe144');assert.equal(calls[0][4],'#ffffff');assert.equal(calls[2][4],'#ffffff');
+ const resized=c.resizeTextGeometry374(l,'se',[l.x+l.w*1.5,l.y+l.h*1.5],cv.width,cv.height);const scaled=c.textLayout373(cv.ctx,{...l,...resized});
+ assert.ok(Math.abs(scaled.rows[0].segments[1].style.size/scaled.rows[0].segments[0].style.size-2)<.001);
+ // The native layer painter handles an exact serialized copy, the same path used by Actions.
+ const other=fakeCanvas();c.paintLayer35(other.ctx,other,JSON.parse(JSON.stringify(l)));assert.deepEqual(other.ctx.calls,cv.ctx.calls);
+});
+test('connected multiline pills use one rounded contour, with no gaps across row widths',()=>{
+ const c=engine(),cv=fakeCanvas(),l=layer(c,c.presets.find(p=>p.id==='pill'),{text:'FIRST LINE\nsmall\nTHIRD LINE',subtitle:'',fontSize:48,textRuns:[{start:17,end:27,scale:1.3}]});
+ const m=c.textLayout373(cv.ctx,l),rows=c.pillRows375(m);assert.equal(rows.length,3);assert.equal(rows[0].bottom,rows[1].top);assert.equal(rows[1].bottom,rows[2].top);assert.ok(rows[0].width>rows[1].width);
+ c.paintLayer35(cv.ctx,cv,l);assert.equal(cv.ctx.calls.filter(x=>x[0]==='fill').length,1);assert.ok(cv.ctx.calls.some(x=>x[0]==='quadraticCurveTo'));assert.ok(cv.ctx.calls.every(x=>x.slice(1).filter(y=>typeof y==='number').every(Number.isFinite)));
+});
+test('caret hit testing follows mixed-size advances and grapheme boundaries',()=>{
+ const c=engine(),cv=fakeCanvas(),l={text:'A BIG word\nHi 👋',fontSize:40,textRuns:[{start:2,end:5,scale:2}]},m=c.textLayout373(cv.ctx,l),row=m.rows[0];
+ for(const i of [0,1,2,3,4,5,6,10]){const x=c.textCaretX375(cv.ctx,row,i);assert.equal(c.textIndexAt375(cv.ctx,m.rows,x,(row.top+row.bottom)/2),i)}
+ const second=m.rows[1],boundaries=Array.from(c.textGraphemes375(second.text));assert.deepEqual(boundaries,[0,1,2,3,5]);const x=c.textCaretX375(cv.ctx,second,second.end);assert.equal(c.textIndexAt375(cv.ctx,m.rows,x,(second.top+second.bottom)/2),second.end);
+});
+test('the flyout applies only to a non-empty character range and does not contain layer style or effect controls',()=>{
+ const c=engine(),l={text:'one two three',fontSize:40,color:'#ffffff'},input={value:l.text,selectionStart:4,selectionEnd:7,selectionDirection:'forward'};
+ Object.assign(c,{inlineText351:{input,layer:l,part:'text',undo:[],redo:[]},sizeText351(){},syncText351(){},renderOverlayOnly35(){},positionTextUI374(){}});
+ const a=simple.indexOf('function textSelection375'),b=simple.indexOf('function wordRange375',a);
+ vm.runInContext(simple.slice(a,b),c);
+ vm.runInContext(simple.slice(simple.indexOf('function applySelectionFormat375'),simple.indexOf('function installTextFlyout374')),c);
+ c.applySelectionFormat375({scale:2,color:'#123456'});assert.equal(l.textRuns.length,1);assert.equal(l.textRuns[0].start,4);assert.equal(l.textRuns[0].end,7);assert.equal(l.fontSize,40);assert.equal(l.color,'#ffffff');assert.equal(c.inlineText351.undo.length,1);
+ input.selectionEnd=4;c.applySelectionFormat375({color:'#987654'});assert.equal(l.textRuns[0].color,'#123456');assert.equal(c.inlineText351.undo.length,1);
+ const fly=simple.slice(simple.indexOf('function installTextFlyout374'),simple.indexOf('function syncFlyout374'));
+ assert.doesNotMatch(fly,/flyTextStyle374|flyTextAccent374|chooseTextStyle373/);
+ assert.match(simple,/sel\.end>sel\.start/);assert.match(simple,/e\.shiftKey\|\|e\.ctrlKey\|\|e\.metaKey/);
 });
