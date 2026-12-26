@@ -296,7 +296,15 @@ function resizeTextGeometry374(o,handle,point,w,h){
   const cx=ax+vx*k/2,cy=ay+vy*k/2;
   return {x:o.x+(cx*co-cy*si)/w,y:o.y+(cx*si+cy*co)/h,w:ow*k/w,h:oh*k/h,fontSize:size*k};
 }
+function textPointerAngle377(o,point,w,h){return Math.atan2((point[1]-o.y)*h,(point[0]-o.x)*w)*180/Math.PI}
+function rotateTextGeometry377(o,startAngle,point,w,h,snap=false,current=o.angle||0){
+  if(Math.hypot((point[0]-o.x)*w,(point[1]-o.y)*h)<1)return current;
+  const a=(o.angle||0)+textPointerAngle377(o,point,w,h)-startAngle;
+  const angle=snap?Math.round(a/15)*15:a;
+  return Math.round((((angle+180)%360+360)%360-180)*10)/10;
+}
 function textHandleCursor374(handle,angle=0){
+  if(handle==='rotate')return 'grab';
   const dirs={e:0,se:45,s:90,sw:135,w:180,nw:225,n:270,ne:315};
   if(!Object.hasOwn(dirs,handle))return 'default';
   return ['ew-resize','nwse-resize','ns-resize','nesw-resize'][((Math.round((dirs[handle]+angle)/45)%4)+4)%4];

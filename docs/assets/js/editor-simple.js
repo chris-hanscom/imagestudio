@@ -4,7 +4,8 @@ let inlineText351=null;
 function activeLayer351(){return advanced.layers.find(l=>l.id===selectedLayer)}
 function syncTextControls373(){
   const l=activeLayer351(),locked=l?.type==='text'&&l.locked;
-  const style=$('textTemplate').value;
+  const style=$('textTemplate').value,smartButton=$('smartText377');
+  if(smartButton)smartButton.disabled=!l||l.type!=='text'||!l.visible||!!locked||!String((l.text||'')+(l.subtitle||'')).trim()||smartButton.dataset?.busy==='true';
   $('textAccentRow373').classList.toggle('hidden',['plain','title','editorial'].includes(style));
   $('textOpacityLabel').textContent=$('textOpacity').value+'%';
   for(const id of ['overlaySize','overlayColor','overlayStyle','textAccent373','textOpacity','textSubtitle'])$(id).disabled=!!locked;
@@ -59,6 +60,29 @@ function buildTextStyles373(){
   syncTextControls373();
 }
 buildTextStyles373();
+async function applySmartText377(){
+  const button=$('smartText377');
+  if(button.dataset.busy==='true'||!E.base||E.crop||smart.active||precisionCompare||advancedDrag)return;
+  finishText351();advancedFinish();
+  const l=activeLayer351();
+  if(l?.type!=='text'||l.locked||!l.visible||!String((l.text||'')+(l.subtitle||'')).trim())return;
+  const base=E.base,before=JSON.stringify(l);let applied=false;button.dataset.busy='true';button.disabled=true;button.innerHTML='<i class="bi bi-stars" aria-hidden="true"></i> Analyzing…';
+  try{
+    await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+    if(base!==E.base||activeLayer351()!==l||JSON.stringify(l)!==before||!$('editorModal').classList.contains('show')||E.crop||smart.active||advancedDrag)return;
+    const photo=cachedPhoto35(),input=scaled(photo,256),ctx=input.getContext('2d',{willReadFrequently:true}),data=ctx.getImageData(0,0,input.width,input.height).data;
+    const W=photo.width,H=photo.height,obstacles=advanced.layers.filter(a=>a!==l&&a.visible&&!['frame','draw'].includes(a.type)).map(a=>({...smartTextBox377(a,W,H),weight:1.35}));
+    try{
+      const found=smartCache?.image===base?smartCache.found.map(o=>({x:o.x/W,y:o.y/H,w:o.w/W,h:o.h/H})):findSubjects(data,input.width,input.height).map(o=>({x:o.x/input.width,y:o.y/input.height,w:o.w/input.width,h:o.h/input.height}));
+      for(const o of found)if(o.w*o.h<.80)obstacles.push({x:o.x+o.w/2,y:o.y+o.h/2,w:o.w,h:o.h,weight:.85});
+    }catch(_){/* Contrast and composition analysis still work without subject proposals. */}
+    const result=smartTextOptimize377(canvas.getContext('2d'),l,smartTextRaster377(data,input.width,input.height),W,H,obstacles);
+    if(!result||JSON.stringify(result)===before){toast('Text already looks good.');return}
+    advancedBegin();Object.assign(l,result);applied=true;preview=null;advancedFinish();refreshLayers35();renderOverlayOnly35();toast('Smart Text applied. Undo to restore your design.');
+  }catch(err){console.warn('Smart Text:',err);toast(applied?'Smart Text applied, but the preview could not refresh. Undo to restore your design.':'Smart Text could not analyze this image. Your text is unchanged.')}
+  finally{delete button.dataset.busy;button.innerHTML='<i class="bi bi-stars" aria-hidden="true"></i> Smart Text';syncTextControls373()}
+}
+$('smartText377').onclick=applySmartText377;
 // Undo/redo, project loading and layer selection must also update the preset controls.
 const refreshTextLayers373=refreshLayers35;refreshLayers35=function(){refreshTextLayers373();if(tool==='text'||tool==='selection')syncText351(activeLayer351());requestPrecision()};
 // The canvas remains the visible renderer while a transparent native input supplies the
@@ -182,8 +206,8 @@ function textEditPart374(l,n){
 function startTextDrag375(layer,handle,e,n){
   if(layer.locked)return;
   advancedFinish();canvas.setPointerCapture(e.pointerId);
-  advancedDrag={type:handle?'resizeLayer':'layer',layer,handle,origin:{...layer},dx:n[0]-layer.x,dy:n[1]-layer.y,textInteraction:true,clientX:e.clientX,clientY:e.clientY,moved:false};
-  canvas.style.cursor=handle?textHandleCursor374(handle,layer.angle):'grabbing';requestPrecision();
+  advancedDrag={type:handle==='rotate'?'rotateLayer':handle?'resizeLayer':'layer',layer,handle,origin:{...layer},dx:n[0]-layer.x,dy:n[1]-layer.y,textInteraction:true,clientX:e.clientX,clientY:e.clientY,moved:false,...(handle==='rotate'?{startAngle:textPointerAngle377(layer,n,canvas.width,canvas.height),rotationSide:Number(e.currentTarget?.dataset?.direction)||-1,pointerId:e.pointerId}:{})};
+  canvas.style.cursor=handle&&handle!=='rotate'?textHandleCursor374(handle,layer.angle):'grabbing';requestPrecision();
 }
 // Selected handles win the hit test, then existing text, then deselection, then placement.
 stage.addEventListener('pointerdown',e=>{
@@ -195,7 +219,7 @@ stage.addEventListener('pointerdown',e=>{
     startTextDrag375(layer,handle,e,n);return;
   }
   if(activeLayer351()){selectedLayer='';$('overlayText').value='';$('textSubtitle').value='';refreshLayers35();renderOverlayOnly35();return}
-  const pos=precisionOverlayPosition(canvasCoords(e));overlayPos=pos;$('overlayText').value='';
+  const pos=precisionOverlayPosition(canvasCoords(e));overlayPos=pos;$('overlayText').value='';$('textSubtitle').value='';
   const l=textLayer35();overlayPos=null;l.x=pos[0];l.y=pos[1];l.text='';l.name='Text';sizeText351(l);editText351(l,true);
 },true);
 // Hover and drag cursors describe the operation, including rotation-aware resize handles.
@@ -221,6 +245,11 @@ for(const id of ['overlaySize','overlayColor','overlayStyle','textAccent373','te
 $('textTemplate').onchange=null;
 document.addEventListener('keydown',e=>{if(!$('editorModal').classList.contains('show')||e.ctrlKey||e.metaKey||e.altKey||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;if(['text','selection'].includes(tool)&&['Enter','F2'].includes(e.key)){const l=activeLayer351();if(l?.type==='text'&&!l.locked&&l.visible){e.preventDefault();editText351(l);return}}if(e.key==='Escape'&&tool==='text'&&activeLayer351()){e.preventDefault();selectedLayer='';$('textSubtitle').value='';refreshLayers35();renderOverlayOnly35();return}if(e.key.toLowerCase()==='v'){e.preventDefault();chooseTool('selection')}if((e.key==='Delete'||e.key==='Backspace')&&['selection','elements','layers','text'].includes(tool)){const l=activeLayer351();if(l&&!l.locked){e.preventDefault();advancedPush();advanced.layers=advanced.layers.filter(x=>x!==l);selectedLayer='';refreshLayers35();renderEditor()}}});
 window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&advancedDrag?.type==='rotateLayer'){
+    e.preventDefault();e.stopImmediatePropagation();const d=advancedDrag;advancedDrag=null;d.layer.angle=d.origin.angle;pendingHistory=null;
+    if(canvas.hasPointerCapture(d.pointerId))canvas.releasePointerCapture(d.pointerId);
+    canvas.style.cursor='default';refreshLayers35();renderOverlayOnly35();return;
+  }
   if(e.key!=='Escape'||tool!=='text'||!activeLayer351()||inlineText351||panActive3611()||!$('editorModal').classList.contains('show')||document.querySelector('.modal.show:not(#editorModal),dialog[open]')||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;
   e.preventDefault();e.stopImmediatePropagation();selectedLayer='';$('textSubtitle').value='';refreshLayers35();renderOverlayOnly35();
 },true);
@@ -271,9 +300,11 @@ function syncFlyout374(){
 }
 function installTextGrips375(){
   const root=document.createElement('div');root.id='textGrips375';root.className='text-grips375 hidden';root.setAttribute('aria-hidden','true');
-  for(const handle of ['nw','n','ne','w','e','sw','s','se']){
+  const stem=document.createElement('div');stem.className='text-rotation-stem377';root.append(stem);
+  for(const handle of ['nw','n','ne','w','e','sw','s','se','rotate']){
     const grip=document.createElement('div');grip.className='text-grip375';grip.dataset.handle=handle;
-    grip.onpointerdown=e=>{if(e.button!==0||panActive3611()||advancedDrag)return;e.stopPropagation();e.preventDefault();finishText351();const layer=activeLayer351();if(layer?.type==='text'&&!layer.locked)startTextDrag375(layer,handle,e,textPoint374(e))};root.append(grip);
+    if(handle==='rotate'){grip.classList.add('text-rotation-grip377');grip.title='Rotate text (hold Shift to snap to 15°)';grip.innerHTML='<i class="bi bi-arrow-clockwise" aria-hidden="true"></i>'}
+    grip.onpointerdown=e=>{if(e.button!==0||panActive3611()||advancedDrag)return;e.stopPropagation();e.preventDefault();finishText351();const layer=activeLayer351();if(layer?.type==='text'&&!layer.locked){const p=handle==='rotate'?rawPrecisionPoint(e):null;startTextDrag375(layer,handle,e,p?[p.x/canvas.width,p.y/canvas.height]:textPoint374(e))}};root.append(grip);
   }precisionViewport.append(root);
 }
 function positionTextGrips375(r,l){
@@ -282,8 +313,17 @@ function positionTextGrips375(r,l){
   root.classList.toggle('hidden',!show);if(!show)return;
   const a=(l.angle||0)*Math.PI/180,co=Math.cos(a),si=Math.sin(a),cx=r.x+l.x*r.w,cy=r.y+l.y*r.h,hw=l.w*r.w/2,hh=l.h*r.h/2;
   const size=Math.max(5,Math.min(18,Math.min(hw,hh)*.9));
+  const stem=root.firstElementChild,rotate=root.querySelector('[data-handle="rotate"]'),offset=29;
+  const gripPoint=dir=>({x:cx-dir*(hh+offset)*si,y:cy+dir*(hh+offset)*co});
+  const inside=p=>p.x>=12&&p.x<=r.vw-12&&p.y>=12&&p.y<=r.vh-12;
+  const dir=advancedDrag?.type==='rotateLayer'?advancedDrag.rotationSide:inside(gripPoint(-1))?-1:inside(gripPoint(1))?1:-1,p=gripPoint(dir),showRotation=!inlineText351;
+  rotate.dataset.direction=String(dir);
+  stem.classList.toggle('hidden',!showRotation);rotate.classList.toggle('hidden',!showRotation);
+  Object.assign(stem.style,{left:cx-dir*hh*si+'px',top:cy+dir*hh*co+'px',height:offset+'px',transform:'rotate('+((l.angle||0)+(dir===-1?180:0))+'deg)'});
+  Object.assign(rotate.style,{left:p.x+'px',top:p.y+'px',width:'22px',height:'22px',cursor:advancedDrag?.type==='rotateLayer'?'grabbing':'grab'});
   for(const grip of root.children){
-    const h=grip.dataset.handle,x=h.includes('w')?-hw:h.includes('e')?hw:0,y=h.includes('n')?-hh:h.includes('s')?hh:0;
+    const h=grip.dataset.handle;if(!h||h==='rotate')continue;
+    const x=h.includes('w')?-hw:h.includes('e')?hw:0,y=h.includes('n')?-hh:h.includes('s')?hh:0;
     Object.assign(grip.style,{left:cx+x*co-y*si+'px',top:cy+x*si+y*co+'px',width:size+'px',height:size+'px',cursor:textHandleCursor374(h,l.angle)});
   }
 }

@@ -1,3 +1,11 @@
+## 3.7.7
+
+- Add Smart Text, an optional local optimizer for editable text layers. Evaluate image contrast, detail, estimated subject coverage, other layer overlap, typography size and placement on a bounded image preview. Adjust text and background colors for readability, with a muted image-derived accent when appropriate.
+- Preserve text content, typefaces, relative character formatting, rotation and editable layer identity. Apply the optimization as one undoable operation without modifying the photo.
+- Add a dedicated rotation grip with free rotation, Shift snapping in 15° increments, and Escape cancellation during a drag.
+- Remove the Subtitle field from the sidebar and selection properties. Existing subtitles remain editable on the canvas and compatible with saved projects.
+- Add automated Smart Text and rotation checks and update the browser release checklist. No new runtime dependencies or model downloads.
+
 ## 3.7.6
 
 - Rebuild mixed-size text layout around actual glyph bounds, with line and title/subtitle gaps that follow adjacent font sizes rather than the original base size.

@@ -154,3 +154,12 @@
 .text-grip375:hover::after{width:10px;height:10px;background:#7bb5ff;border-color:#fff;box-shadow:0 0 0 2px #235dba80}
 .text-gallery-group375{grid-column:1/-1;font-size:11px;font-weight:650;color:var(--muted);margin:4px 0 0;padding:2px 0;line-height:1.2}
 .text-flyout374 input[data-mixed=true]{border-style:dashed;border-color:var(--accent,#789cfb)}
+
+.smart-text377{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;margin:4px 0 6px}
+.smart-text377 i{color:var(--accent,#789cfb)}
+.smart-text377:disabled{opacity:.48}
+.text-rotation-stem377{position:absolute;width:1px;background:#83b2ff;transform-origin:top center;pointer-events:none;box-shadow:0 0 2px #0009}
+.text-rotation-grip377{border:1px solid #527dc5;border-radius:50%;background:#fff;color:#285d9d;box-shadow:0 1px 3px #0009;font-size:15px;line-height:1}
+.text-rotation-grip377::after,.text-rotation-grip377:hover::after{display:none}
+.text-rotation-grip377:hover{background:#7bb5ff;color:#102b53;border-color:#fff}
+.text-rotation-grip377.hidden,.text-rotation-stem377.hidden{display:none}

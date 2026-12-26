@@ -27,3 +27,5 @@ Text interaction coverage now includes selected-handle hit priority, locked/hidd
 Rich-text checks cover range isolation and normalization, insertion/deletion tracking, mixed-size rendering and caret geometry, connected pill contours, and selection-only flyout formatting. The manual browser checklist covers keyboard and mouse text selection, per-character editing, flyout focus/Undo and exported results.
 
 Optical-spacing checks verify mixed-size line gaps, proportional shrinking even when the original base size is unchanged, compact contour bounds, merged near-equal widths, and image-relative initial type sizes. Compare mixed-size and three-line captions visually at fit zoom and 100%.
+
+Smart Text regression checks verify light/dark contrast, busy-background backing, subject/element avoidance, image-derived contrast colors, preservation of mixed-size typography and text content, rotated bounds and single-step history. Rotation tests cover pixel-space angles, wraparound, Shift snapping and the center singularity. Manually check grip pointer capture, cancellation, mobile gestures and actual image composition in the browser.
